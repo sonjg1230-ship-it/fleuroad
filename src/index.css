@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FAF9F6;
+  --color-sand: #F3EFEA;
+  --color-taupe: #E5DDD3;
+  --color-wood: #5C4B3E;
+  --color-wood-dark: #42352B;
+  --color-sage: #6E7E68;
+  --color-sage-light: #EBF0E9;
+  --color-charcoal: #2C2A29;
+
+  --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Noto Serif KR", Georgia, serif;
+  --font-display: "Cormorant Garamond", "Noto Serif KR", serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-serif-kr {
+  font-family: var(--font-serif);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes marqueeUp {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+.animate-marquee-up {
+  display: flex;
+  flex-direction: column;
+  height: max-content;
+  animation: marqueeUp 64s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-up-slow {
+  animation-duration: 74s;
+}
+
+.animate-marquee-up-medium {
+  animation-duration: 68s;
+}
+
+.marquee-wrapper:hover .animate-marquee-up,
+.marquee-wrapper:focus-within .animate-marquee-up,
+.animate-marquee-up.is-paused {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-up {
+    animation: none;
+  }
+}

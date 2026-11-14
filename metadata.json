@@ -1,0 +1,6 @@
+{
+  "name": "FLEUROAD | 플레로드 세종 플라워 아틀리에",
+  "description": "세종 보람동 감성 꽃집 플레로드 — 맞춤 꽃다발, 꽃바구니, 프로포즈 및 트렁크 프로포즈 온라인 예약",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

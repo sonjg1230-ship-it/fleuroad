@@ -1,0 +1,1776 @@
+<!DOCTYPE html><html class="scroll-smooth" lang="ko"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>플레로드 FLEUROAD | 세종 보람동 감성 꽃집 · 프로포즈 · 트렁크프로포즈</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Google Fonts: Cormorant Garamond, Noto Serif KR, Pretendard -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Noto+Serif+KR:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<link as="style" crossorigin="" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<!-- Lucide Icons -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FAF9F6',
+                        sand: '#F3EFEA',
+                        taupe: '#E5DDD3',
+                        wood: '#5C4B3E',
+                        woodDark: '#42352B',
+                        sage: '#7A8B74',
+                        sageLight: '#EBF0E9',
+                        charcoal: '#2C2A29'
+                    },
+                    fontFamily: {
+                        sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        serif: ['"Noto Serif KR"', 'serif'],
+                        display: ['"Cormorant Garamond"', '"Noto Serif KR"', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #FAF9F6;
+            color: #2C2A29;
+            font-family: 'Pretendard', sans-serif;
+            overflow-x: hidden;
+        }
+        .font-display {
+            font-family: 'Cormorant Garamond', 'Noto Serif KR', serif;
+        }
+        .font-serif-kr {
+            font-family: 'Noto Serif KR', serif;
+        }
+        /* 커스텀 스크롤바 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF9F6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D5CBBF;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #5C4B3E;
+        }
+        /* 부드러운 이미지 줌 효과 */
+        .gallery-card img {
+            transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .gallery-card:hover img {
+            transform: scale(1.06);
+        }
+        /* 토스트 알림 애니메이션 */
+        @keyframes slideUp {
+            from { transform: translate(-50%, 100%); opacity: 0; }
+            to { transform: translate(-50%, 0); opacity: 1; }
+        }
+        .toast-enter {
+            animation: slideUp 0.3s ease-out forwards;
+        }
+        /* 왼쪽으로 흐르는 방문자 리뷰 무한 스크롤 애니메이션 */
+        @keyframes marqueeLeft {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee-left {
+            display: flex;
+            width: max-content;
+            animation: marqueeLeft 42s linear infinite;
+        }
+        .marquee-wrapper:hover .animate-marquee-left {
+            animation-play-state: paused;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-wood selection:text-white">
+<!-- 상단 네비게이션 -->
+<header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-cream/90 backdrop-blur-md border-b border-taupe/60" id="navbar">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-20">
+<!-- 브랜드 로고 -->
+<a class="flex flex-col items-start group" href="#">
+<span class="font-display text-2xl sm:text-3xl font-semibold tracking-[0.2em] text-wood group-hover:text-woodDark transition-colors">FLEUROAD</span>
+<span class="text-[10px] tracking-[0.25em] text-wood/70 uppercase -mt-1">Sejong Flower Atelier</span>
+</a>
+<!-- 데스크톱 메뉴 -->
+<nav class="hidden md:flex items-center space-x-8">
+<a class="text-sm font-medium text-charcoal/80 hover:text-wood transition-colors" href="#about">브랜드 소개</a>
+<a class="text-sm font-medium text-charcoal/80 hover:text-wood transition-colors" href="#services">상품 · 가격안내</a>
+<a class="text-sm font-medium text-charcoal/80 hover:text-wood transition-colors" href="#gallery">포트폴리오</a>
+<a class="text-sm font-medium text-charcoal/80 hover:text-wood transition-colors" href="#reviews">방문자 리뷰</a>
+<a class="text-sm font-medium text-charcoal/80 hover:text-wood transition-colors" href="#reservation">예약하기</a>
+<a class="text-sm font-medium text-charcoal/80 hover:text-wood transition-colors" href="#location">오시는 길</a>
+</nav>
+<!-- 우측 액션 버튼 & 모바일 메뉴 버튼 -->
+<div class="flex items-center gap-3">
+<!-- 실시간 영업 상태 뱃지 (데스크톱) -->
+<div class="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full bg-sand border border-taupe text-xs font-medium text-wood" id="header-status-badge">
+<span class="w-2 h-2 rounded-full bg-sage animate-pulse"></span>
+<span id="header-status-text">영업 중 · 20:00 마감</span>
+</div>
+<a class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-wood text-white text-xs sm:text-sm font-medium hover:bg-woodDark transition-all shadow-sm" href="#reservation">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="calendar-heart" aria-hidden="true" class="lucide lucide-calendar-heart w-4 h-4"><path d="M12.127 21H5a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v5.125"></path><path d="M14.62 17.8A2.25 2.25 0 1118 14.836a2.25 2.25 0 113.38 2.966l-2.626 2.856a.998.998 0 01-1.507 0z"></path><path d="M16 2v3"></path><path d="M3 9h18"></path><path d="M8 2v3"></path></svg>
+<span>꽃 예약하기</span>
+</a>
+<!-- 모바일 햄버거 버튼 -->
+<button aria-label="메뉴 열기" class="md:hidden p-2.5 rounded-xl text-wood hover:bg-sand transition-colors" id="mobile-menu-btn">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="menu" aria-hidden="true" class="lucide lucide-menu w-6 h-6"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg>
+</button>
+</div>
+</div>
+</div>
+<!-- 모바일 드롭다운 메뉴 -->
+<div class="hidden md:hidden bg-cream border-b border-taupe px-6 pt-3 pb-6 space-y-3 shadow-lg" id="mobile-menu">
+<div class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-sand text-xs font-medium text-wood mb-2" id="mobile-status-badge">
+<span class="w-2 h-2 rounded-full bg-sage"></span>
+<span id="mobile-status-text">영업 중 · 20:00 마감 (무인픽업 가능)</span>
+</div>
+<a class="mobile-link block py-2.5 text-base font-medium text-charcoal hover:text-wood border-b border-taupe/40" href="#about">브랜드 소개</a>
+<a class="mobile-link block py-2.5 text-base font-medium text-charcoal hover:text-wood border-b border-taupe/40" href="#services">상품 · 가격안내</a>
+<a class="mobile-link block py-2.5 text-base font-medium text-charcoal hover:text-wood border-b border-taupe/40" href="#gallery">포트폴리오 갤러리</a>
+<a class="mobile-link block py-2.5 text-base font-medium text-charcoal hover:text-wood border-b border-taupe/40" href="#reviews">방문자 리뷰</a>
+<a class="mobile-link block py-2.5 text-base font-medium text-charcoal hover:text-wood border-b border-taupe/40" href="#reservation">간편 예약하기</a>
+<a class="mobile-link block py-2.5 text-base font-medium text-charcoal hover:text-wood" href="#location">영업시간 &amp; 오시는 길</a>
+<div class="pt-3 flex gap-2">
+<a class="flex-1 py-2.5 rounded-xl bg-wood text-white text-center text-sm font-medium" href="tel:0507-1353-5040">전화 문의</a>
+<a class="flex-1 py-2.5 rounded-xl bg-sand border border-taupe text-wood text-center text-sm font-medium" href="https://www.instagram.com/fleuroad_atelier" rel="noopener noreferrer" target="_blank">인스타그램</a>
+</div>
+</div>
+</header>
+<!-- 히어로 배너 (Hero Section) -->
+<section class="relative min-h-[88vh] pt-24 pb-16 flex items-center justify-center overflow-hidden">
+<!-- 배경 이미지 -->
+<div class="absolute inset-0 z-0">
+<img alt="플레로드 감성 플라워 스튜디오 메인 아틀리에" class="w-full h-full object-cover object-center" onerror="this.src='https://placehold.co/1920x1080/E5DDD3/5C4B3E?text=FLEUROAD+Sejong+Flower+Studio'" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCE_gdr9JJMS-BlWqUz4rbgYzh-SKAetldwV6I034Yd05k47gB9qR7Y7oKXWoZLWb0MZeXU8cnK7GdR6iZ19csfS_f5dmVm9aDdMdIP2PXvoPX_vyR4FahCxlvE_vdmoHRZMUoxdNU5Qc53p1g7CMN3nrO9VSCjo-iDhbKiCiY_cBk1IlDPAPyB6XtI9ogqkUuqnhvRLmwTYo7VWtYKm_FziVK6zYFI3ovqunlmeO3A">
+<div class="absolute inset-0 bg-gradient-to-b from-charcoal/50 via-charcoal/40 to-cream"></div>
+</div>
+<!-- 히어로 텍스트 콘텐츠 -->
+<div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center text-white mt-6">
+<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-xs sm:text-sm tracking-wider mb-6">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sparkles" aria-hidden="true" class="lucide lucide-sparkles w-3.5 h-3.5 text-taupe"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg>
+<span>세종시 보람동 감성 플라워 스튜디오 · 무인픽업 가능</span>
+</div>
+<h1 class="font-serif-kr text-3xl sm:text-5xl md:text-6xl font-normal leading-tight tracking-tight mb-6 drop-shadow-sm">
+                마음이 머무는 가장 아름다운 길,<br>
+<span class="font-display italic font-medium tracking-wide text-taupe">FLEUROAD</span>
+</h1>
+<p class="text-sm sm:lg text-white/90 max-w-2xl mx-auto font-light leading-relaxed mb-10">
+                특별한 날의 설렘을 담는 맞춤 꽃다발과 꽃바구니부터<br class="hidden sm:inline">
+                잊지 못할 순간을 위한 <strong>프로포즈 · 트렁크 프로포즈</strong>까지 정성을 다해 디자인합니다.
+            </p>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4">
+<a class="w-full sm:w-auto px-8 py-4 rounded-full bg-wood hover:bg-woodDark text-white font-medium text-sm sm:text-base transition-all shadow-lg flex items-center justify-center gap-2" href="#reservation">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="calendar-check" aria-hidden="true" class="lucide lucide-calendar-check w-4 h-4"><path d="M8 2v3"></path><path d="M16 2v3"></path><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18"></path><path d="m9 15 2 2 4-4"></path></svg>
+<span>간편 예약 문의하기</span>
+</a>
+<a class="w-full sm:w-auto px-8 py-4 rounded-full bg-white/90 hover:bg-white text-wood font-medium text-sm sm:text-base transition-all shadow-md flex items-center justify-center gap-2" href="#services">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="tag" aria-hidden="true" class="lucide lucide-tag w-4 h-4"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"></path><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"></circle></svg>
+<span>상품 · 가격표 보기</span>
+</a>
+</div>
+</div>
+</section>
+<!-- 브랜드 소개 (About) -->
+<section class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto" id="about">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<div class="lg:col-span-6 relative">
+<div class="aspect-[4/5] rounded-3xl overflow-hidden shadow-xl bg-sand">
+<img alt="플레로드 플라워 디자인 아틀리에" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/800x1000/E5DDD3/5C4B3E?text=FLEUROAD+Atelier'" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCU6NNreEJSYQaUE8X4_Ih4g9-6HiouGkicsAMPP6Wh35I7o8uy9HpfCkLUG7MQsqJGMkDIm1zWhWWC2GCB4A7GqcLGonFFzbkLegGbb-CCG0wTkjH2-TxDpcOKkkInEU3nmrtwJ3T6LbtUb-NnUqYpI0JqEML-HMIJGWx1j0Uu2bEtoOafRag1ga6Pa8fKnCz3z_g9oto_few0ehr5MN5bmdBCRYjR1t48JbYBE-na">
+</div>
+<!-- 플로팅 포인트 카드 -->
+<div class="hidden sm:block absolute -bottom-6 -right-6 bg-cream p-6 rounded-2xl border border-taupe shadow-lg max-w-xs">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-10 h-10 rounded-full bg-sageLight text-sage flex items-center justify-center">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="clock" aria-hidden="true" class="lucide lucide-clock w-5 h-5"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+</div>
+<div>
+<p class="text-xs text-charcoal/60">24시 유연한 픽업 시스템</p>
+<p class="text-sm font-semibold text-wood">영업시간 외 무인픽업 가능</p>
+</div>
+</div>
+<p class="text-xs text-charcoal/70 leading-relaxed">
+                        늦은 퇴근길이나 이른 아침 기념일에도 사전 예약을 통해 편리하게 픽업하실 수 있습니다.
+                    </p>
+</div>
+</div>
+<div class="lg:col-span-6 lg:pl-8 space-y-6">
+<span class="text-xs font-semibold tracking-[0.25em] text-sage uppercase">About Fleuroad</span>
+<h2 class="font-serif-kr text-2xl sm:text-4xl text-wood leading-snug">
+                    꽃이 피어나는 길 위에서<br>
+                    당신의 소중한 진심을 전합니다
+                </h2>
+<p class="text-charcoal/80 text-sm sm:text-base leading-relaxed">
+                    세종시 보람동에 자리한 <strong>플레로드(FLEUROAD)</strong>는 계절마다 가장 신선하고 아름다운 생화를 엄선하여, 받는 분의 취향과 공간의 분위기에 어울리는 감각적인 플라워 디자인을 선보입니다.
+                </p>
+<p class="text-charcoal/80 text-sm sm:text-base leading-relaxed">
+                    단순한 꽃 선물을 넘어 한 사람의 인생에서 가장 빛나는 고백의 순간을 함께하는 <strong>프로포즈 꽃다발 및 트렁크 프로포즈 연출</strong>까지 세심한 상담을 통해 1:1 맞춤형으로 제작해 드립니다.
+                </p>
+<!-- 핵심 키워드 뱃지 -->
+<div class="pt-4 grid grid-cols-2 gap-3 sm:gap-4">
+<div class="p-4 rounded-2xl bg-sand/70 border border-taupe/60">
+<p class="text-xs text-sage font-semibold mb-1">01. 1:1 맞춤 컬러링</p>
+<p class="text-sm font-medium text-wood">예약 시 원하는 무드와 색감 상담 후 신선한 꽃 사입</p>
+</div>
+<div class="p-4 rounded-2xl bg-sand/70 border border-taupe/60">
+<p class="text-xs text-sage font-semibold mb-1">02. 프로포즈 스페셜</p>
+<p class="text-sm font-medium text-wood">대형 꽃다발부터 차량 트렁크 프로포즈 맞춤 데코</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 상품 및 가격 안내 (Signature Services & Price List) -->
+<section class="py-20 sm:py-28 bg-sand/70 border-y border-taupe/50" id="services">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center max-w-2xl mx-auto mb-14">
+<span class="text-xs font-semibold tracking-[0.25em] text-sage uppercase">Menu &amp; Price Guide</span>
+<h2 class="font-serif-kr text-2xl sm:text-4xl text-wood mt-2 mb-4">상품 및 가격 안내</h2>
+<p class="text-sm sm:text-base text-charcoal/75">
+                    원하시는 상품을 클릭하시면 아래 예약하기 양식에 자동으로 선택됩니다.<br class="hidden sm:inline">
+                    계절 생화 사입 상황에 따라 가장 아름다운 꽃으로 맞춤 디자인해 드립니다.
+                </p>
+</div>
+<!-- 4개 카테고리 가격표 그리드 -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+<!-- 카테고리 1: 꽃다발 (Hand-tied Bouquet) -->
+<div class="bg-cream rounded-3xl p-6 sm:p-8 border border-taupe shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-4 mb-5 border-b border-taupe">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-sageLight text-sage flex items-center justify-center">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="flower-2" aria-hidden="true" class="lucide lucide-flower-2 w-5 h-5"><path d="M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1"></path><circle cx="12" cy="8" r="2"></circle><path d="M12 10v12"></path><path d="M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5Z"></path><path d="M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5Z"></path></svg>
+</div>
+<div>
+<h3 class="font-serif-kr text-xl font-semibold text-wood">꽃다발</h3>
+<p class="text-[11px] text-charcoal/60 uppercase tracking-wider">Hand-tied Bouquet</p>
+</div>
+</div>
+<span class="text-xs text-wood/70 bg-sand px-3 py-1 rounded-full">기념일 · 축하</span>
+</div>
+<ul class="space-y-3">
+<li>
+<button class="w-full text-left p-3.5 rounded-2xl bg-white hover:bg-sand/80 border border-taupe/70 hover:border-wood/40 transition-all flex items-center justify-between group" onclick="selectMenuItemAndScroll('꽃다발', '꽃다발 S')" type="button">
+<div>
+<span class="font-medium text-charcoal group-hover:text-wood text-sm sm:text-base">꽃다발 S</span>
+<p class="text-xs text-charcoal/60 mt-0.5">가벼운 축하, 데일리 선물 추천</p>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="font-semibold text-wood text-sm sm:text-base">40,000원</span>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" aria-hidden="true" class="lucide lucide-chevron-right w-4 h-4 text-taupe group-hover:text-wood transition-colors"><path d="m9 18 6-6-6-6"></path></svg>
+</div>
+</button>
+</li>
+<li>
+<button class="w-full text-left p-3.5 rounded-2xl bg-white hover:bg-sand/80 border border-taupe/70 hover:border-wood/40 transition-all flex items-center justify-between group" onclick="selectMenuItemAndScroll('꽃다발', '꽃다발 M (기본)')" type="button">
+<div>
+<div class="flex items-center gap-2">
+<span class="font-medium text-charcoal group-hover:text-wood text-sm sm:text-base">꽃다발 M</span>
+<span class="px-2 py-0.5 rounded-md bg-sand text-wood text-[11px] font-semibold">기본</span>
+</div>
+<p class="text-xs text-charcoal/60 mt-0.5">가장 부담 없이 선물하기 좋은 표준 사이즈</p>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="font-semibold text-wood text-sm sm:text-base">60,000원</span>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" aria-hidden="true" class="lucide lucide-chevron-right w-4 h-4 text-taupe group-hover:text-wood transition-colors"><path d="m9 18 6-6-6-6"></path></svg>
+</div>
+</button>
+</li>
+<li>
+<button class="w-full text-left p-3.5 rounded-2xl bg-sageLight/40 hover:bg-sageLight/80 border border-sage/35 hover:border-wood transition-all flex items-center justify-between group" onclick="selectMenuItemAndScroll('꽃다발', '시그니처 꽃다발 (추천)')" type="button">
+<div>
+<div class="flex items-center gap-2">
+<span class="font-semibold text-wood text-sm sm:text-base">시그니처 꽃다발</span>
+<span class="px-2 py-0.5 rounded-md bg-wood text-white text-[11px] font-semibold">추천</span>
+</div>
+<p class="text-xs text-charcoal/70 mt-0.5">플레로드의 감각적인 색감과 풍성한 볼륨감</p>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="font-bold text-wood text-sm sm:text-base">80,000원</span>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" aria-hidden="true" class="lucide lucide-chevron-right w-4 h-4 text-wood"><path d="m9 18 6-6-6-6"></path></svg>
+</div>
+</button>
+</li>
+<li>
+<button class="w-full text-left p-3.5 rounded-2xl bg-white hover:bg-sand/80 border border-taupe/70 hover:border-wood/40 transition-all flex items-center justify-between group" onclick="selectMenuItemAndScroll('꽃다발', '꽃다발 L')" type="button">
+<div>
+<span class="font-medium text-charcoal group-hover:text-wood text-sm sm:text-base">꽃다발 L</span>
+<p class="text-xs text-charcoal/60 mt-0.5">특별한 기념일, 시상식, 풍성한 무드</p>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="font-semibold text-wood text-sm sm:text-base">100,000원</span>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" aria-hidden="true" class="lucide lucide-chevron-right w-4 h-4 text-taupe group-hover:text-wood transition-colors"><path d="m9 18 6-6-6-6"></path></svg>
+</div>
+</button>
+</li>
+</ul>
+</div>
+</div>
+<!-- 카테고리 2: 꽃바구니 (Flower Basket) -->
+<div class="bg-cream rounded-3xl p-6 sm:p-8 border border-taupe shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-4 mb-5 border-b border-taupe">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-sageLight text-sage flex items-center justify-center">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="gift" aria-hidden="true" class="lucide lucide-gift w-5 h-5"><path d="M12 7v14"></path><path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"></path><path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5"></path><rect x="3" y="7" width="18" height="4" rx="1"></rect></svg>
+</div>
+<div>
+<h3 class="font-serif-kr text-xl font-semibold text-wood">꽃바구니</h3>
+<p class="text-[11px] text-charcoal/60 uppercase tracking-wider">Flower Basket</p>
+</div>
+</div>
+<span class="text-xs text-wood/70 bg-sand px-3 py-1 rounded-full">생신 · 승진 · 출산</span>
+</div>
+<ul class="space-y-3">
+<li>
+<button class="w-full text-left p-3.5 rounded-2xl bg-white hover:bg-sand/80 border border-taupe/70 hover:border-wood/40 transition-all flex items-center justify-between group" onclick="selectMenuItemAndScroll('꽃바구니', '꽃바구니 S')" type="button">
+<div>
+<span class="font-medium text-charcoal group-hover:text-wood text-sm sm:text-base">꽃바구니 S</span>
+<p class="text-xs text-charcoal/60 mt-0.5">아담하고 사랑스러운 테이블 사이즈 바구니</p>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="font-semibold text-wood text-sm sm:text-base">70,000원</span>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" aria-hidden="true" class="lucide lucide-chevron-right w-4 h-4 text-taupe group-hover:text-wood transition-colors"><path d="m9 18 6-6-6-6"></path></svg>
+</div>
+</button>
+</li>
+<li>
+<button class="w-full text-left p-3.5 rounded-2xl bg-white hover:bg-sand/80 border border-taupe/70 hover:border-wood/40 transition-all flex items-center justify-between group" onclick="selectMenuItemAndScroll('꽃바구니', '꽃바구니 M (기본)')" type="button">
+<div>
+<div class="flex items-center gap-2">
+<span class="font-medium text-charcoal group-hover:text-wood text-sm sm:text-base">꽃바구니 M</span>
+<span class="px-2 py-0.5 rounded-md bg-sand text-wood text-[11px] font-semibold">기본</span>
+</div>
+<p class="text-xs text-charcoal/60 mt-0.5">부모님 생신, 기념일 가장 인기 있는 기본 사이즈</p>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="font-semibold text-wood text-sm sm:text-base">100,000원</span>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" aria-hidden="true" class="lucide lucide-chevron-right w-4 h-4 text-taupe group-hover:text-wood transition-colors"><path d="m9 18 6-6-6-6"></path></svg>
+</div>
+</button>
+</li>
+<li>
+<button class="w-full text-left p-3.5 rounded-2xl bg-white hover:bg-sand/80 border border-taupe/70 hover:border-wood/40 transition-all flex items-center justify-between group" onclick="selectMenuItemAndScroll('꽃바구니', '꽃바구니 L')" type="button">
+<div>
+<span class="font-medium text-charcoal group-hover:text-wood text-sm sm:text-base">꽃바구니 L</span>
+<p class="text-xs text-charcoal/60 mt-0.5">고급 소재가 믹스된 풍성한 축하 바구니</p>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="font-semibold text-wood text-sm sm:text-base">130,000원</span>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" aria-hidden="true" class="lucide lucide-chevron-right w-4 h-4 text-taupe group-hover:text-wood transition-colors"><path d="m9 18 6-6-6-6"></path></svg>
+</div>
+</button>
+</li>
+<li>
+<button class="w-full text-left p-3.5 rounded-2xl bg-white hover:bg-sand/80 border border-taupe/70 hover:border-wood/40 transition-all flex items-center justify-between group" onclick="selectMenuItemAndScroll('꽃바구니', '꽃바구니 XL')" type="button">
+<div>
+<span class="font-medium text-charcoal group-hover:text-wood text-sm sm:text-base">꽃바구니 XL</span>
+<p class="text-xs text-charcoal/60 mt-0.5">환갑·칠순·VIP 행사 등 압도적인 존재감의 대형 바구니</p>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="font-semibold text-wood text-sm sm:text-base">200,000원</span>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" aria-hidden="true" class="lucide lucide-chevron-right w-4 h-4 text-taupe group-hover:text-wood transition-colors"><path d="m9 18 6-6-6-6"></path></svg>
+</div>
+</button>
+</li>
+</ul>
+</div>
+</div>
+<!-- 카테고리 3: 프로포즈 & 웨딩 (Propose & Wedding) -->
+<div class="bg-cream rounded-3xl p-6 sm:p-8 border-2 border-wood/25 shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-4 mb-5 border-b border-taupe">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-wood text-white flex items-center justify-center">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="heart-handshake" aria-hidden="true" class="lucide lucide-heart-handshake w-5 h-5"><path d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762"></path></svg>
+</div>
+<div>
+<h3 class="font-serif-kr text-xl font-semibold text-wood">프로포즈 &amp; 웨딩</h3>
+<p class="text-[11px] text-charcoal/60 uppercase tracking-wider">Propose · Trunk · Bouquet</p>
+</div>
+</div>
+<span class="text-xs text-white bg-wood px-3 py-1 rounded-full font-medium">플레로드 특화</span>
+</div>
+<ul class="space-y-3">
+<li>
+<button class="w-full text-left p-3.5 rounded-2xl bg-white hover:bg-sand/80 border border-taupe/70 hover:border-wood/40 transition-all flex items-center justify-between group" onclick="selectMenuItemAndScroll('프로포즈 &amp; 웨딩', '프로포즈 꽃다발 (기본)')" type="button">
+<div>
+<div class="flex items-center gap-2">
+<span class="font-medium text-charcoal group-hover:text-wood text-sm sm:text-base">프로포즈 꽃다발</span>
+<span class="px-2 py-0.5 rounded-md bg-sand text-wood text-[11px] font-semibold">기본</span>
+</div>
+<p class="text-xs text-charcoal/60 mt-0.5">로맨틱한 고백을 위한 메인 프로포즈 부케</p>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="font-semibold text-wood text-sm sm:text-base">100,000원</span>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" aria-hidden="true" class="lucide lucide-chevron-right w-4 h-4 text-taupe group-hover:text-wood transition-colors"><path d="m9 18 6-6-6-6"></path></svg>
+</div>
+</button>
+</li>
+<li>
+<button class="w-full text-left p-3.5 rounded-2xl bg-sageLight/40 hover:bg-sageLight/80 border border-sage/35 hover:border-wood transition-all flex items-center justify-between group" onclick="selectMenuItemAndScroll('프로포즈 &amp; 웨딩', '프로포즈 꽃다발 프리미엄 (추천)')" type="button">
+<div>
+<div class="flex items-center gap-2">
+<span class="font-semibold text-wood text-sm sm:text-base">프로포즈 꽃다발 프리미엄</span>
+<span class="px-2 py-0.5 rounded-md bg-wood text-white text-[11px] font-semibold">추천</span>
+</div>
+<p class="text-xs text-charcoal/70 mt-0.5">수입 장미 및 고급 소재로 풍성하게 연출한 시그니처</p>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="font-bold text-wood text-sm sm:text-base">150,000원</span>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" aria-hidden="true" class="lucide lucide-chevron-right w-4 h-4 text-wood"><path d="m9 18 6-6-6-6"></path></svg>
+</div>
+</button>
+</li>
+<li>
+<button class="w-full text-left p-3.5 rounded-2xl bg-white hover:bg-sand/80 border border-taupe/70 hover:border-wood/40 transition-all flex items-center justify-between group" onclick="selectMenuItemAndScroll('프로포즈 &amp; 웨딩', '트렁크 프로포즈')" type="button">
+<div>
+<span class="font-medium text-charcoal group-hover:text-wood text-sm sm:text-base">트렁크 프로포즈</span>
+<p class="text-xs text-charcoal/60 mt-0.5">차종 및 연출 구성(생화/조화/풍선/레터링)에 따른 맞춤 견적</p>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="px-2.5 py-1 rounded-lg bg-sand text-wood font-semibold text-xs sm:text-sm">변동 (상담)</span>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" aria-hidden="true" class="lucide lucide-chevron-right w-4 h-4 text-taupe group-hover:text-wood transition-colors"><path d="m9 18 6-6-6-6"></path></svg>
+</div>
+</button>
+</li>
+<li>
+<button class="w-full text-left p-3.5 rounded-2xl bg-white hover:bg-sand/80 border border-taupe/70 hover:border-wood/40 transition-all flex items-center justify-between group" onclick="selectMenuItemAndScroll('프로포즈 &amp; 웨딩', '부케 (본식용, 촬영용)')" type="button">
+<div>
+<span class="font-medium text-charcoal group-hover:text-wood text-sm sm:text-base">부케 (본식용, 촬영용)</span>
+<p class="text-xs text-charcoal/60 mt-0.5">드레스 무드와 계절 꽃에 맞춘 1:1 오더메이드 웨딩 부케</p>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="px-2.5 py-1 rounded-lg bg-sand text-wood font-semibold text-xs sm:text-sm">변동 (상담)</span>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" aria-hidden="true" class="lucide lucide-chevron-right w-4 h-4 text-taupe group-hover:text-wood transition-colors"><path d="m9 18 6-6-6-6"></path></svg>
+</div>
+</button>
+</li>
+</ul>
+</div>
+</div>
+<!-- 카테고리 4: 원데이클래스 & 화병꽂이 (Class & Vase) -->
+<div class="bg-cream rounded-3xl p-6 sm:p-8 border border-taupe shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-4 mb-5 border-b border-taupe">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-sageLight text-sage flex items-center justify-center">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sparkles" aria-hidden="true" class="lucide lucide-sparkles w-5 h-5"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg>
+</div>
+<div>
+<h3 class="font-serif-kr text-xl font-semibold text-wood">클래스 &amp; 화병꽂이</h3>
+<p class="text-[11px] text-charcoal/60 uppercase tracking-wider">One-day Class · Vase Arrangement</p>
+</div>
+</div>
+<span class="text-xs text-wood/70 bg-sand px-3 py-1 rounded-full">취미 · 공간연출</span>
+</div>
+<ul class="space-y-3">
+<li>
+<button class="w-full text-left p-4 rounded-2xl bg-white hover:bg-sand/80 border border-taupe/70 hover:border-wood/40 transition-all flex items-center justify-between group" onclick="selectMenuItemAndScroll('클래스 &amp; 화병꽂이', '원데이 클래스')" type="button">
+<div>
+<span class="font-medium text-charcoal group-hover:text-wood text-sm sm:text-base">원데이 클래스</span>
+<p class="text-xs text-charcoal/60 mt-1 leading-relaxed">꽃다발, 센터피스, 바구니 등 커리큘럼 및 인원에 따른 맞춤 클래스</p>
+</div>
+<div class="flex items-center gap-2 shrink-0 ml-3">
+<span class="px-2.5 py-1 rounded-lg bg-sand text-wood font-semibold text-xs sm:text-sm">변동 (상담)</span>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" aria-hidden="true" class="lucide lucide-chevron-right w-4 h-4 text-taupe group-hover:text-wood transition-colors"><path d="m9 18 6-6-6-6"></path></svg>
+</div>
+</button>
+</li>
+<li>
+<button class="w-full text-left p-4 rounded-2xl bg-white hover:bg-sand/80 border border-taupe/70 hover:border-wood/40 transition-all flex items-center justify-between group" onclick="selectMenuItemAndScroll('클래스 &amp; 화병꽂이', '화병꽂이')" type="button">
+<div>
+<span class="font-medium text-charcoal group-hover:text-wood text-sm sm:text-base">화병꽂이</span>
+<p class="text-xs text-charcoal/60 mt-1 leading-relaxed">화병 포함 여부 및 공간 크기에 맞춰 디자인하는 인테리어 플라워</p>
+</div>
+<div class="flex items-center gap-2 shrink-0 ml-3">
+<span class="px-2.5 py-1 rounded-lg bg-sand text-wood font-semibold text-xs sm:text-sm">변동 (상담)</span>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" aria-hidden="true" class="lucide lucide-chevron-right w-4 h-4 text-taupe group-hover:text-wood transition-colors"><path d="m9 18 6-6-6-6"></path></svg>
+</div>
+</button>
+</li>
+</ul>
+<!-- 안내 노트 -->
+<div class="mt-6 p-4 rounded-2xl bg-sand/80 border border-taupe/70 text-xs text-charcoal/75 space-y-1.5 leading-relaxed">
+<p class="font-semibold text-wood flex items-center gap-1.5">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="info" aria-hidden="true" class="lucide lucide-info w-3.5 h-3.5 text-sage"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg> 예약 및 제작 안내
+                            </p>
+<p>• 특정 꽃이나 색감을 원하시는 경우 최소 2~3일 전 예약해 주시면 가장 예쁘게 준비해 드립니다.</p>
+<p>• 영업시간 외 방문이 어려운 분들을 위해 <strong>무인픽업 서비스</strong>를 운영하고 있습니다.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 포트폴리오 갤러리 (Gallery) -->
+<section class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto" id="gallery">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+<div>
+<span class="text-xs font-semibold tracking-[0.25em] text-sage uppercase">Portfolio</span>
+<h2 class="font-serif-kr text-2xl sm:text-4xl text-wood mt-2">플레로드 플라워 아카이브</h2>
+</div>
+<!-- 카테고리 필터 버튼 -->
+<div class="flex flex-wrap gap-2" id="gallery-filters">
+<button class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-wood text-white transition-all" data-filter="all">전체보기</button>
+<button class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-sand text-wood hover:bg-taupe transition-all" data-filter="propose">프로포즈 · 트렁크</button>
+<button class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-sand text-wood hover:bg-taupe transition-all" data-filter="bouquet">맞춤 꽃다발</button>
+<button class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-sand text-wood hover:bg-taupe transition-all" data-filter="basket">꽃바구니 · 식물</button>
+</div>
+</div>
+<!-- 갤러리 그리드 -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="gallery-grid"><!-- 아이템 1: 트렁크 프로포즈 -->
+<div class="gallery-card group relative rounded-2xl overflow-hidden bg-sand aspect-[4/5] cursor-pointer shadow-sm" data-category="propose" onclick="openLightbox(this)">
+<img alt="로맨틱 감성 트렁크 프로포즈" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6ydpO4Ut-JwPTfQkb6HbAAGjTFM7TH8qGb369ocJ2EjFfbRAqoa4_EljFiOosw-wbbufZDGJIUS9gqx8EFai3KQLoPJ0PjxYaRWuyk8XmlXMSXMaPHSmV9HKsSSmpz1S80uQfW5DbynjP215KID2VJI10jSbX_nXLTO3vj55-HQzoKMgKZ0xv8em4YCYKf857_rdOeXdLoRg964MtB72M8XSwyD2n4HKt9ZJmaRFx0Bqub_gRQC-agg">
+<div class="absolute inset-0 bg-gradient-to-t from-charcoal/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+<span class="text-xs text-taupe uppercase tracking-wider">Trunk Propose</span>
+<h4 class="font-serif-kr text-lg font-medium mt-1">로맨틱 감성 트렁크 프로포즈</h4>
+<p class="text-xs text-white/80 mt-1">클릭하여 크게 보기</p>
+</div>
+</div>
+<!-- 아이템 2: 핸들 플라워 바구니 -->
+<div class="gallery-card group relative rounded-2xl overflow-hidden bg-sand aspect-[4/5] cursor-pointer shadow-sm" data-category="basket" onclick="openLightbox(this)">
+<img alt="내추럴 가든 핸들 플라워 바구니" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKYbC2SPZC77NVCLV1miGdqRow_WuTQfOTZLx4K4enazUB8cy3u96xTdpbClDKf_y1wZ5Cj4CToiGamW6GS6awhhr2GJFPS3KY5zRx4nh2RbcW0eJIav1dgSyBT82zFGAA3OvYhPkcId_9Cid3RmnvGS11yEZReDqqvdqlxlcW8gi8oModMtJ_FNJHkAgm4ttOPiHUBnSMn1q-5tQht8FD0UF0AIHz4Giy-2pYlIx3X2nxeJVp8g82HQ">
+<div class="absolute inset-0 bg-gradient-to-t from-charcoal/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+<span class="text-xs text-taupe uppercase tracking-wider">Flower Basket</span>
+<h4 class="font-serif-kr text-lg font-medium mt-1">내추럴 가든 핸들 플라워 바구니</h4>
+<p class="text-xs text-white/80 mt-1">클릭하여 크게 보기</p>
+</div>
+</div>
+<!-- 아이템 3: 파스텔 피치 믹스 꽃다발 -->
+<div class="gallery-card group relative rounded-2xl overflow-hidden bg-sand aspect-[4/5] cursor-pointer shadow-sm" data-category="bouquet" onclick="openLightbox(this)">
+<img alt="소프트 피치 믹스 핸드타이드" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlCv7-BKjyIHC0D0V0SyEOsZMTNRv8YjPbmqHrDkvulbUBgHk4sL9o1nqPXp6VD5XTySdVssRHX4rHKsZikPiBSVZWxHit7wcaPPIQ_fgx07t0uxfc3n7cjc27zi-x1naPk8dPAht8qMOpSeRwzUFbQ8VMATnM0W4beNUcT21yt3YxPDTWMtpnV2_xL-lGiOnk1RBICdigXKLX-wbl36yjJ9fpOFO5NqA3d_KoNtRXFMJnqL6O1EZcgw">
+<div class="absolute inset-0 bg-gradient-to-t from-charcoal/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+<span class="text-xs text-taupe uppercase tracking-wider">Custom Bouquet</span>
+<h4 class="font-serif-kr text-lg font-medium mt-1">소프트 피치 믹스 핸드타이드</h4>
+<p class="text-xs text-white/80 mt-1">클릭하여 크게 보기</p>
+</div>
+</div>
+<!-- 아이템 4: 스프링 라넌큘러스 시그니처 꽃다발 -->
+<div class="gallery-card group relative rounded-2xl overflow-hidden bg-sand aspect-[4/5] cursor-pointer shadow-sm" data-category="bouquet" onclick="openLightbox(this)">
+<img alt="스프링 라넌큘러스 시그니처 꽃다발" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDF_3M6m-73vQMXcwdXXhcfRrraILh3Wz2fiIAkGGr1-xhqp1Zcgum6Awym0b9YUmnmr_awB4xhLD9Oicpd63_-OCre8X17wAlZh3yvpVUuWO9hZ1-oy9xmZdH64jeY74QLcgd7vll5BJGm8xOVeQMHV0iqjwGMXvgdH9AQjTxVyklbDvMTREWLTPBW4L5bqtcC2IhxSvhlZ5aBKHJFXXfHE5Uv_goqGAxK-GnRJzT08X0p8ChucyeyQ">
+<div class="absolute inset-0 bg-gradient-to-t from-charcoal/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+<span class="text-xs text-taupe uppercase tracking-wider">Custom Bouquet</span>
+<h4 class="font-serif-kr text-lg font-medium mt-1">스프링 라넌큘러스 시그니처 꽃다발</h4>
+<p class="text-xs text-white/80 mt-1">클릭하여 크게 보기</p>
+</div>
+</div>
+<!-- 아이템 5: 선샤인 피치 & 옐로우 바구니 -->
+<div class="gallery-card group relative rounded-2xl overflow-hidden bg-sand aspect-[4/5] cursor-pointer shadow-sm" data-category="basket" onclick="openLightbox(this)">
+<img alt="선샤인 피치 &amp; 옐로우 기념일 꽃바구니" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLppaNMfxciBrJrlEEVP4vFj-GG5zMTuqqXzdBIYCa6iHBHIi3kxOoJTgPO20bPT5axdfqniP6NGfQD2IlfN7mpUk39ZbEmblxUMBZF6zimNlwNn_yaFYPQWsNHvRxOZAZMaxIeij3_QAUQU9qhvOVfKut2L2A59VcY8-Mm3c1KwQLG5yEcdZQJnjYkCnYXEWyrKLElYxXPnouuY_3fx0pD4kpjLTt3wrkaTTjUZfA4DbIgJXCaqqSUw">
+<div class="absolute inset-0 bg-gradient-to-t from-charcoal/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+<span class="text-xs text-taupe uppercase tracking-wider">Flower Basket</span>
+<h4 class="font-serif-kr text-lg font-medium mt-1">선샤인 피치 &amp; 옐로우 기념일 꽃바구니</h4>
+<p class="text-xs text-white/80 mt-1">클릭하여 크게 보기</p>
+</div>
+</div>
+<!-- 아이템 6: 풍성한 계절 생화 프리미엄 꽃바구니 -->
+<div class="gallery-card group relative rounded-2xl overflow-hidden bg-sand aspect-[4/5] cursor-pointer shadow-sm" data-category="basket" onclick="openLightbox(this)">
+<img alt="풍성한 계절 생화 프리미엄 꽃바구니" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0865bD25iyoI7ayFXR3knsJdkZxrVmvCAU4g8fTEIvDqoz_SxQ75C3yib54V489mDHdA09T3mBQhG7XwIVIH5WkpyrkCAKUAYyH5nynfVfBsbWOxy15nHiFJm7LBLxSQ4kXXGqjkGH2_u_215rHlUwcexe1AuIfxzHmDdbDp1aHcbpTXR44aG49EKMvKBzsjzhGWh96WyEfFLFbqsLs9MGocMLHD2lqt3YykBJa1Cx2RrVHKRz4mZyg">
+<div class="absolute inset-0 bg-gradient-to-t from-charcoal/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+<span class="text-xs text-taupe uppercase tracking-wider">Flower Basket</span>
+<h4 class="font-serif-kr text-lg font-medium mt-1">풍성한 계절 생화 프리미엄 꽃바구니</h4>
+<p class="text-xs text-white/80 mt-1">클릭하여 크게 보기</p>
+</div>
+</div></div>
+<!-- 인스타그램 더보기 배너 -->
+<div class="mt-12 p-6 sm:p-8 rounded-2xl bg-sand border border-taupe flex flex-col sm:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-4 text-center sm:text-left">
+<div class="w-12 h-12 rounded-full bg-cream border border-taupe flex items-center justify-center text-wood shrink-0 mx-auto sm:mx-0">
+<i class="w-6 h-6" data-lucide="instagram"></i>
+</div>
+<div>
+<h3 class="font-serif-kr text-lg font-medium text-wood">더 많은 실제 작업물은 인스타그램에서 확인하세요</h3>
+<p class="text-xs sm:text-sm text-charcoal/75 mt-0.5">@fleuroad_atelier · 매일 업데이트되는 오늘의 꽃과 트렁크 프로포즈 후기</p>
+</div>
+</div>
+<a class="w-full sm:w-auto px-6 py-3 rounded-full bg-wood hover:bg-woodDark text-white text-sm font-medium transition-colors text-center shrink-0" href="https://www.instagram.com/fleuroad_atelier" rel="noopener noreferrer" target="_blank">
+                인스타그램 바로가기
+            </a>
+</div>
+</section>
+<!-- 네이버 방문자 리뷰 무한 슬라이드 섹션 (Visitor Reviews Marquee) -->
+<section class="py-20 sm:py-24 bg-cream border-t border-taupe/50 overflow-hidden" id="reviews">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#03C75A]/10 text-[#029e47] text-xs font-semibold mb-3">
+<span class="font-extrabold">N</span>
+<span>네이버 영수증 인증 방문자 리뷰</span>
+</div>
+<h2 class="font-serif-kr text-2xl sm:text-4xl text-wood">플레로드를 다녀가신 분들의 진심</h2>
+</div>
+<div class="flex items-center gap-3 text-xs sm:text-sm text-charcoal/75">
+<div class="flex items-center gap-1 text-amber-500 font-bold">
+<span>★★★★★</span>
+<span class="text-wood ml-1">5.0</span>
+</div>
+<span class="text-taupe">|</span>
+<span>마우스를 올리면 잠시 멈춥니다</span>
+</div>
+</div>
+</div>
+<!-- 왼쪽으로 흐르는 리뷰 카드 트랙 -->
+<div class="marquee-wrapper relative w-full overflow-hidden py-2">
+<!-- 좌우 자연스러운 페이드 그라데이션 -->
+<div class="pointer-events-none hidden sm:block absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-cream to-transparent z-10"></div>
+<div class="pointer-events-none hidden sm:block absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-cream to-transparent z-10"></div>
+<div class="animate-marquee-left gap-5 px-4" id="reviews-marquee-track">
+                <article class="w-[300px] sm:w-[360px] shrink-0 bg-white rounded-3xl p-6 border border-taupe shadow-sm flex flex-col justify-between hover:border-wood/40 transition-colors">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-full bg-sand text-wood font-serif-kr font-semibold text-xs flex items-center justify-center">
+                                    A
+                                </div>
+                                <div>
+                                    <p class="text-xs sm:text-sm font-semibold text-charcoal leading-none">Abunchofflower</p>
+                                    <p class="text-[11px] text-charcoal/50 mt-1">2026.11.12 · 1번째 방문 · 영수증 인증</p>
+                                </div>
+                            </div>
+                            <span class="text-amber-500 text-xs font-bold tracking-tight">★★★★★</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-charcoal/85 leading-relaxed line-clamp-4 mb-4">
+                            "색감도 예쁘고 항상 정성스럽게 만들어주셔서 너무너무 만족스러워요 ♡"
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 pt-3 border-t border-taupe/50">
+                        <span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">감각적이에요</span><span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">꽃 조합이 예뻐요</span><span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">싱싱해요</span><span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">포장이 정성스러워요</span>
+                    </div>
+                </article>
+            
+                <article class="w-[300px] sm:w-[360px] shrink-0 bg-white rounded-3xl p-6 border border-taupe shadow-sm flex flex-col justify-between hover:border-wood/40 transition-colors">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-full bg-sand text-wood font-serif-kr font-semibold text-xs flex items-center justify-center">
+                                    민
+                                </div>
+                                <div>
+                                    <p class="text-xs sm:text-sm font-semibold text-charcoal leading-none">민152</p>
+                                    <p class="text-[11px] text-charcoal/50 mt-1">2026.11.07 · 1번째 방문 · 영수증 인증</p>
+                                </div>
+                            </div>
+                            <span class="text-amber-500 text-xs font-bold tracking-tight">★★★★★</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-charcoal/85 leading-relaxed line-clamp-4 mb-4">
+                            "친구한테 추천받아서 방문했습니다! 직접 방문해서 받아보니까 훨씬 더 마음에 들었습니다. 가격대도 자유롭게 선택 가능했고 색상, 크기, 분위기까지 정말 마음에 들게 만들어주셨어요!"
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 pt-3 border-t border-taupe/50">
+                        <span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">맞춤 제작을 잘해요</span><span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">꽃 조합이 예뻐요</span><span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">친절해요</span>
+                    </div>
+                </article>
+            
+                <article class="w-[300px] sm:w-[360px] shrink-0 bg-white rounded-3xl p-6 border border-taupe shadow-sm flex flex-col justify-between hover:border-wood/40 transition-colors">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-full bg-sand text-wood font-serif-kr font-semibold text-xs flex items-center justify-center">
+                                    B
+                                </div>
+                                <div>
+                                    <p class="text-xs sm:text-sm font-semibold text-charcoal leading-none">bbanggle2</p>
+                                    <p class="text-[11px] text-charcoal/50 mt-1">2026.11.04 · 1번째 방문 · 영수증 인증</p>
+                                </div>
+                            </div>
+                            <span class="text-amber-500 text-xs font-bold tracking-tight">★★★★★</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-charcoal/85 leading-relaxed line-clamp-4 mb-4">
+                            "집에 꽂아두려고 꽃 사러 방문했는데 정말 만족스러웠어요 :) 제 취향에 맞게 추천해 주시고, 원하는 느낌과 예산에 맞춰 가격도 합리적으로 잘 맞춰주셔서 감사했어요."
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 pt-3 border-t border-taupe/50">
+                        <span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">추천을 잘해줘요</span><span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">싱싱해요</span><span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">친절해요</span>
+                    </div>
+                </article>
+            
+                <article class="w-[300px] sm:w-[360px] shrink-0 bg-white rounded-3xl p-6 border border-taupe shadow-sm flex flex-col justify-between hover:border-wood/40 transition-colors">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-full bg-sand text-wood font-serif-kr font-semibold text-xs flex items-center justify-center">
+                                    알
+                                </div>
+                                <div>
+                                    <p class="text-xs sm:text-sm font-semibold text-charcoal leading-none">알콩맘521</p>
+                                    <p class="text-[11px] text-charcoal/50 mt-1">2026.10.31 · 1번째 방문 · 영수증 인증</p>
+                                </div>
+                            </div>
+                            <span class="text-amber-500 text-xs font-bold tracking-tight">★★★★★</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-charcoal/85 leading-relaxed line-clamp-4 mb-4">
+                            "그림과 어울리는 색감으로 부탁드렸는데 너무 예쁘게 잘해주셔서 선물받은 아이가 좋아했어요. 요청대로 다시 만들어주시고 정말 최고예요👍 보람동에서 제일 예쁜 꽃집 같아요😍"
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 pt-3 border-t border-taupe/50">
+                        <span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">감각적이에요</span><span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">포장이 정성스러워요</span><span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">주차하기 편해요</span>
+                    </div>
+                </article>
+            
+                <article class="w-[300px] sm:w-[360px] shrink-0 bg-white rounded-3xl p-6 border border-taupe shadow-sm flex flex-col justify-between hover:border-wood/40 transition-colors">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-full bg-sand text-wood font-serif-kr font-semibold text-xs flex items-center justify-center">
+                                    P
+                                </div>
+                                <div>
+                                    <p class="text-xs sm:text-sm font-semibold text-charcoal leading-none">perime</p>
+                                    <p class="text-[11px] text-charcoal/50 mt-1">2026.10.31 · 1번째 방문 · 영수증 인증</p>
+                                </div>
+                            </div>
+                            <span class="text-amber-500 text-xs font-bold tracking-tight">★★★★★</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-charcoal/85 leading-relaxed line-clamp-4 mb-4">
+                            "너무너무 예쁩니다~ 사장님도 친절하셔서 너무 좋았어요^^"
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 pt-3 border-t border-taupe/50">
+                        <span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">꽃 조합이 예뻐요</span><span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">싱싱해요</span><span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">맞춤 제작을 잘해요</span>
+                    </div>
+                </article>
+            
+                <article class="w-[300px] sm:w-[360px] shrink-0 bg-white rounded-3xl p-6 border border-taupe shadow-sm flex flex-col justify-between hover:border-wood/40 transition-colors">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-full bg-sand text-wood font-serif-kr font-semibold text-xs flex items-center justify-center">
+                                    P
+                                </div>
+                                <div>
+                                    <p class="text-xs sm:text-sm font-semibold text-charcoal leading-none">ppa****</p>
+                                    <p class="text-[11px] text-charcoal/50 mt-1">2026.10.30 · 1번째 방문 · 영수증 인증</p>
+                                </div>
+                            </div>
+                            <span class="text-amber-500 text-xs font-bold tracking-tight">★★★★★</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-charcoal/85 leading-relaxed line-clamp-4 mb-4">
+                            "진짜 엄청 이쁘게 잘해주셨어요. 가격도 엄청 합리적이에요. 꽃다발 산 곳 중에 여기가 제일 이쁜 거 같아요. 이쁘게 해주셔서 감사합니다!🙇‍♂️😍"
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 pt-3 border-t border-taupe/50">
+                        <span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">감각적이에요</span><span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">싱싱해요</span><span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">포장이 정성스러워요</span>
+                    </div>
+                </article>
+            
+                <article class="w-[300px] sm:w-[360px] shrink-0 bg-white rounded-3xl p-6 border border-taupe shadow-sm flex flex-col justify-between hover:border-wood/40 transition-colors">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-full bg-sand text-wood font-serif-kr font-semibold text-xs flex items-center justify-center">
+                                    기
+                                </div>
+                                <div>
+                                    <p class="text-xs sm:text-sm font-semibold text-charcoal leading-none">기복e</p>
+                                    <p class="text-[11px] text-charcoal/50 mt-1">2026.10.29 · 2번째 방문 · 영수증 인증</p>
+                                </div>
+                            </div>
+                            <span class="text-amber-500 text-xs font-bold tracking-tight">★★★★★</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-charcoal/85 leading-relaxed line-clamp-4 mb-4">
+                            "다른 꽃집은 1-2일이면 시드는데 플레로드는 정말 꽃이 오래가요! 꽃 소재도 너무 센스가 좋아서 꽃 선물할 때 무조건 여기만 다녀요. 화분 맛집이기도 해요 ㅎㅎ"
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 pt-3 border-t border-taupe/50">
+                        <span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">싱싱해요</span><span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">감각적이에요</span><span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">친절해요</span>
+                    </div>
+                </article>
+            
+                <article class="w-[300px] sm:w-[360px] shrink-0 bg-white rounded-3xl p-6 border border-taupe shadow-sm flex flex-col justify-between hover:border-wood/40 transition-colors">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-full bg-sand text-wood font-serif-kr font-semibold text-xs flex items-center justify-center">
+                                    승
+                                </div>
+                                <div>
+                                    <p class="text-xs sm:text-sm font-semibold text-charcoal leading-none">승풍파랑4510</p>
+                                    <p class="text-[11px] text-charcoal/50 mt-1">2026.10.25 · 1번째 방문 · 영수증 인증</p>
+                                </div>
+                            </div>
+                            <span class="text-amber-500 text-xs font-bold tracking-tight">★★★★★</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-charcoal/85 leading-relaxed line-clamp-4 mb-4">
+                            "까다롭게 주문했는데 너무 센스있고 예쁘게 잘 만들어주셔서 감사합니다. ^^"
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 pt-3 border-t border-taupe/50">
+                        <span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">감각적이에요</span><span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">꽃 조합이 예뻐요</span>
+                    </div>
+                </article>
+            
+                <article class="w-[300px] sm:w-[360px] shrink-0 bg-white rounded-3xl p-6 border border-taupe shadow-sm flex flex-col justify-between hover:border-wood/40 transition-colors">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-full bg-sand text-wood font-serif-kr font-semibold text-xs flex items-center justify-center">
+                                    가
+                                </div>
+                                <div>
+                                    <p class="text-xs sm:text-sm font-semibold text-charcoal leading-none">가위51</p>
+                                    <p class="text-[11px] text-charcoal/50 mt-1">2026.10.09 · 영수증 인증</p>
+                                </div>
+                            </div>
+                            <span class="text-amber-500 text-xs font-bold tracking-tight">★★★★★</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-charcoal/85 leading-relaxed line-clamp-4 mb-4">
+                            "한송이씩 선물하고 싶은 분들께 완전 추천드립니다^^ 사장님 넘 친절하시구 꽃 조합도 환상적이에요!!! 꽃선물은 무조건 플레로드!"
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 pt-3 border-t border-taupe/50">
+                        <span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">꽃 조합이 예뻐요</span><span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">친절해요</span><span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">포장이 정성스러워요</span>
+                    </div>
+                </article>
+            
+                <article class="w-[300px] sm:w-[360px] shrink-0 bg-white rounded-3xl p-6 border border-taupe shadow-sm flex flex-col justify-between hover:border-wood/40 transition-colors">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-full bg-sand text-wood font-serif-kr font-semibold text-xs flex items-center justify-center">
+                                    A
+                                </div>
+                                <div>
+                                    <p class="text-xs sm:text-sm font-semibold text-charcoal leading-none">Abunchofflower</p>
+                                    <p class="text-[11px] text-charcoal/50 mt-1">2026.11.12 · 1번째 방문 · 영수증 인증</p>
+                                </div>
+                            </div>
+                            <span class="text-amber-500 text-xs font-bold tracking-tight">★★★★★</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-charcoal/85 leading-relaxed line-clamp-4 mb-4">
+                            "색감도 예쁘고 항상 정성스럽게 만들어주셔서 너무너무 만족스러워요 ♡"
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 pt-3 border-t border-taupe/50">
+                        <span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">감각적이에요</span><span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">꽃 조합이 예뻐요</span><span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">싱싱해요</span><span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">포장이 정성스러워요</span>
+                    </div>
+                </article>
+            
+                <article class="w-[300px] sm:w-[360px] shrink-0 bg-white rounded-3xl p-6 border border-taupe shadow-sm flex flex-col justify-between hover:border-wood/40 transition-colors">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-full bg-sand text-wood font-serif-kr font-semibold text-xs flex items-center justify-center">
+                                    민
+                                </div>
+                                <div>
+                                    <p class="text-xs sm:text-sm font-semibold text-charcoal leading-none">민152</p>
+                                    <p class="text-[11px] text-charcoal/50 mt-1">2026.11.07 · 1번째 방문 · 영수증 인증</p>
+                                </div>
+                            </div>
+                            <span class="text-amber-500 text-xs font-bold tracking-tight">★★★★★</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-charcoal/85 leading-relaxed line-clamp-4 mb-4">
+                            "친구한테 추천받아서 방문했습니다! 직접 방문해서 받아보니까 훨씬 더 마음에 들었습니다. 가격대도 자유롭게 선택 가능했고 색상, 크기, 분위기까지 정말 마음에 들게 만들어주셨어요!"
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 pt-3 border-t border-taupe/50">
+                        <span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">맞춤 제작을 잘해요</span><span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">꽃 조합이 예뻐요</span><span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">친절해요</span>
+                    </div>
+                </article>
+            
+                <article class="w-[300px] sm:w-[360px] shrink-0 bg-white rounded-3xl p-6 border border-taupe shadow-sm flex flex-col justify-between hover:border-wood/40 transition-colors">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-full bg-sand text-wood font-serif-kr font-semibold text-xs flex items-center justify-center">
+                                    B
+                                </div>
+                                <div>
+                                    <p class="text-xs sm:text-sm font-semibold text-charcoal leading-none">bbanggle2</p>
+                                    <p class="text-[11px] text-charcoal/50 mt-1">2026.11.04 · 1번째 방문 · 영수증 인증</p>
+                                </div>
+                            </div>
+                            <span class="text-amber-500 text-xs font-bold tracking-tight">★★★★★</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-charcoal/85 leading-relaxed line-clamp-4 mb-4">
+                            "집에 꽂아두려고 꽃 사러 방문했는데 정말 만족스러웠어요 :) 제 취향에 맞게 추천해 주시고, 원하는 느낌과 예산에 맞춰 가격도 합리적으로 잘 맞춰주셔서 감사했어요."
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 pt-3 border-t border-taupe/50">
+                        <span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">추천을 잘해줘요</span><span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">싱싱해요</span><span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">친절해요</span>
+                    </div>
+                </article>
+            
+                <article class="w-[300px] sm:w-[360px] shrink-0 bg-white rounded-3xl p-6 border border-taupe shadow-sm flex flex-col justify-between hover:border-wood/40 transition-colors">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-full bg-sand text-wood font-serif-kr font-semibold text-xs flex items-center justify-center">
+                                    알
+                                </div>
+                                <div>
+                                    <p class="text-xs sm:text-sm font-semibold text-charcoal leading-none">알콩맘521</p>
+                                    <p class="text-[11px] text-charcoal/50 mt-1">2026.10.31 · 1번째 방문 · 영수증 인증</p>
+                                </div>
+                            </div>
+                            <span class="text-amber-500 text-xs font-bold tracking-tight">★★★★★</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-charcoal/85 leading-relaxed line-clamp-4 mb-4">
+                            "그림과 어울리는 색감으로 부탁드렸는데 너무 예쁘게 잘해주셔서 선물받은 아이가 좋아했어요. 요청대로 다시 만들어주시고 정말 최고예요👍 보람동에서 제일 예쁜 꽃집 같아요😍"
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 pt-3 border-t border-taupe/50">
+                        <span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">감각적이에요</span><span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">포장이 정성스러워요</span><span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">주차하기 편해요</span>
+                    </div>
+                </article>
+            
+                <article class="w-[300px] sm:w-[360px] shrink-0 bg-white rounded-3xl p-6 border border-taupe shadow-sm flex flex-col justify-between hover:border-wood/40 transition-colors">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-full bg-sand text-wood font-serif-kr font-semibold text-xs flex items-center justify-center">
+                                    P
+                                </div>
+                                <div>
+                                    <p class="text-xs sm:text-sm font-semibold text-charcoal leading-none">perime</p>
+                                    <p class="text-[11px] text-charcoal/50 mt-1">2026.10.31 · 1번째 방문 · 영수증 인증</p>
+                                </div>
+                            </div>
+                            <span class="text-amber-500 text-xs font-bold tracking-tight">★★★★★</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-charcoal/85 leading-relaxed line-clamp-4 mb-4">
+                            "너무너무 예쁩니다~ 사장님도 친절하셔서 너무 좋았어요^^"
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 pt-3 border-t border-taupe/50">
+                        <span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">꽃 조합이 예뻐요</span><span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">싱싱해요</span><span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">맞춤 제작을 잘해요</span>
+                    </div>
+                </article>
+            
+                <article class="w-[300px] sm:w-[360px] shrink-0 bg-white rounded-3xl p-6 border border-taupe shadow-sm flex flex-col justify-between hover:border-wood/40 transition-colors">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-full bg-sand text-wood font-serif-kr font-semibold text-xs flex items-center justify-center">
+                                    P
+                                </div>
+                                <div>
+                                    <p class="text-xs sm:text-sm font-semibold text-charcoal leading-none">ppa****</p>
+                                    <p class="text-[11px] text-charcoal/50 mt-1">2026.10.30 · 1번째 방문 · 영수증 인증</p>
+                                </div>
+                            </div>
+                            <span class="text-amber-500 text-xs font-bold tracking-tight">★★★★★</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-charcoal/85 leading-relaxed line-clamp-4 mb-4">
+                            "진짜 엄청 이쁘게 잘해주셨어요. 가격도 엄청 합리적이에요. 꽃다발 산 곳 중에 여기가 제일 이쁜 거 같아요. 이쁘게 해주셔서 감사합니다!🙇‍♂️😍"
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 pt-3 border-t border-taupe/50">
+                        <span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">감각적이에요</span><span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">싱싱해요</span><span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">포장이 정성스러워요</span>
+                    </div>
+                </article>
+            
+                <article class="w-[300px] sm:w-[360px] shrink-0 bg-white rounded-3xl p-6 border border-taupe shadow-sm flex flex-col justify-between hover:border-wood/40 transition-colors">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-full bg-sand text-wood font-serif-kr font-semibold text-xs flex items-center justify-center">
+                                    기
+                                </div>
+                                <div>
+                                    <p class="text-xs sm:text-sm font-semibold text-charcoal leading-none">기복e</p>
+                                    <p class="text-[11px] text-charcoal/50 mt-1">2026.10.29 · 2번째 방문 · 영수증 인증</p>
+                                </div>
+                            </div>
+                            <span class="text-amber-500 text-xs font-bold tracking-tight">★★★★★</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-charcoal/85 leading-relaxed line-clamp-4 mb-4">
+                            "다른 꽃집은 1-2일이면 시드는데 플레로드는 정말 꽃이 오래가요! 꽃 소재도 너무 센스가 좋아서 꽃 선물할 때 무조건 여기만 다녀요. 화분 맛집이기도 해요 ㅎㅎ"
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 pt-3 border-t border-taupe/50">
+                        <span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">싱싱해요</span><span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">감각적이에요</span><span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">친절해요</span>
+                    </div>
+                </article>
+            
+                <article class="w-[300px] sm:w-[360px] shrink-0 bg-white rounded-3xl p-6 border border-taupe shadow-sm flex flex-col justify-between hover:border-wood/40 transition-colors">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-full bg-sand text-wood font-serif-kr font-semibold text-xs flex items-center justify-center">
+                                    승
+                                </div>
+                                <div>
+                                    <p class="text-xs sm:text-sm font-semibold text-charcoal leading-none">승풍파랑4510</p>
+                                    <p class="text-[11px] text-charcoal/50 mt-1">2026.10.25 · 1번째 방문 · 영수증 인증</p>
+                                </div>
+                            </div>
+                            <span class="text-amber-500 text-xs font-bold tracking-tight">★★★★★</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-charcoal/85 leading-relaxed line-clamp-4 mb-4">
+                            "까다롭게 주문했는데 너무 센스있고 예쁘게 잘 만들어주셔서 감사합니다. ^^"
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 pt-3 border-t border-taupe/50">
+                        <span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">감각적이에요</span><span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">꽃 조합이 예뻐요</span>
+                    </div>
+                </article>
+            
+                <article class="w-[300px] sm:w-[360px] shrink-0 bg-white rounded-3xl p-6 border border-taupe shadow-sm flex flex-col justify-between hover:border-wood/40 transition-colors">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-full bg-sand text-wood font-serif-kr font-semibold text-xs flex items-center justify-center">
+                                    가
+                                </div>
+                                <div>
+                                    <p class="text-xs sm:text-sm font-semibold text-charcoal leading-none">가위51</p>
+                                    <p class="text-[11px] text-charcoal/50 mt-1">2026.10.09 · 영수증 인증</p>
+                                </div>
+                            </div>
+                            <span class="text-amber-500 text-xs font-bold tracking-tight">★★★★★</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-charcoal/85 leading-relaxed line-clamp-4 mb-4">
+                            "한송이씩 선물하고 싶은 분들께 완전 추천드립니다^^ 사장님 넘 친절하시구 꽃 조합도 환상적이에요!!! 꽃선물은 무조건 플레로드!"
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 pt-3 border-t border-taupe/50">
+                        <span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">꽃 조합이 예뻐요</span><span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">친절해요</span><span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">포장이 정성스러워요</span>
+                    </div>
+                </article>
+            </div>
+</div>
+</section>
+<!-- 간편 온라인 예약 상담 신청 폼 (Reservation Builder) -->
+<section class="py-20 sm:py-28 bg-sand/80 border-y border-taupe/60" id="reservation">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center max-w-2xl mx-auto mb-12">
+<span class="text-xs font-semibold tracking-[0.25em] text-sage uppercase">Order &amp; Reservation</span>
+<h2 class="font-serif-kr text-2xl sm:text-4xl text-wood mt-2 mb-3">간편 플라워 예약 문의서 작성</h2>
+<p class="text-sm sm:text-base text-charcoal/75">
+                    원하시는 상품과 가격대를 선택하시면 상담에 필요한 예약 양식이 자동으로 완성됩니다.<br class="hidden sm:inline">
+                    생성된 양식을 복사해 <strong>인스타그램 DM</strong>이나 <strong>문자(0507-1353-5040)</strong>로 보내주시면 빠르게 안내해 드립니다.
+                </p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 bg-cream p-6 sm:p-10 rounded-3xl border border-taupe shadow-sm">
+<!-- 왼쪽: 입력 폼 -->
+<div class="lg:col-span-7 space-y-6">
+<!-- 1. 카테고리 선택 탭 -->
+<div>
+<label class="block text-sm font-semibold text-wood mb-2">1. 상품 카테고리 선택</label>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="category-tabs">
+<button class="cat-tab active py-2.5 px-3 rounded-xl border border-wood bg-wood text-white text-xs sm:text-sm font-medium transition-all" data-cat="꽃다발" type="button">꽃다발</button>
+<button class="cat-tab py-2.5 px-3 rounded-xl border border-taupe bg-white text-charcoal hover:border-wood text-xs sm:text-sm font-medium transition-all" data-cat="꽃바구니" type="button">꽃바구니</button>
+<button class="cat-tab py-2.5 px-3 rounded-xl border border-taupe bg-white text-charcoal hover:border-wood text-xs sm:text-sm font-medium transition-all" data-cat="프로포즈 &amp; 웨딩" type="button">프로포즈 · 웨딩</button>
+<button class="cat-tab py-2.5 px-3 rounded-xl border border-taupe bg-white text-charcoal hover:border-wood text-xs sm:text-sm font-medium transition-all" data-cat="클래스 &amp; 화병꽂이" type="button">클래스 · 화병꽂이</button>
+</div>
+</div>
+<!-- 2. 세부 상품 및 가격 선택 -->
+<div>
+<div class="flex items-center justify-between mb-2">
+<label class="block text-sm font-semibold text-wood">2. 세부 상품 및 가격 선택</label>
+<span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-sageLight text-sage" id="selected-price-badge">선택 금액: 80,000원</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="menu-items-container"><button type="button" class="p-3.5 rounded-xl border border-taupe bg-white hover:border-wood/50 text-charcoal text-left transition-all flex flex-col justify-between">
+                    <div class="flex items-center justify-between gap-1.5 w-full mb-1">
+                        <span class="font-medium text-xs sm:text-sm leading-snug">꽃다발 S</span>
+                        
+                    </div>
+                    <span class="text-xs sm:text-sm font-semibold text-wood">40,000원</span>
+                </button><button type="button" class="p-3.5 rounded-xl border border-taupe bg-white hover:border-wood/50 text-charcoal text-left transition-all flex flex-col justify-between">
+                    <div class="flex items-center justify-between gap-1.5 w-full mb-1">
+                        <span class="font-medium text-xs sm:text-sm leading-snug">꽃다발 M (기본)</span>
+                        <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-sand text-wood">기본</span>
+                    </div>
+                    <span class="text-xs sm:text-sm font-semibold text-wood">60,000원</span>
+                </button><button type="button" class="p-3.5 rounded-xl border-2 border-wood bg-wood text-white text-left transition-all shadow-sm flex flex-col justify-between">
+                    <div class="flex items-center justify-between gap-1.5 w-full mb-1">
+                        <span class="font-medium text-xs sm:text-sm leading-snug">시그니처 꽃다발 (추천)</span>
+                        <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-white/20 text-white">추천</span>
+                    </div>
+                    <span class="text-xs sm:text-sm font-semibold text-taupe">80,000원</span>
+                </button><button type="button" class="p-3.5 rounded-xl border border-taupe bg-white hover:border-wood/50 text-charcoal text-left transition-all flex flex-col justify-between">
+                    <div class="flex items-center justify-between gap-1.5 w-full mb-1">
+                        <span class="font-medium text-xs sm:text-sm leading-snug">꽃다발 L</span>
+                        
+                    </div>
+                    <span class="text-xs sm:text-sm font-semibold text-wood">100,000원</span>
+                </button></div>
+</div>
+<!-- 3. 픽업 날짜 및 시간 -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block text-sm font-semibold text-wood mb-2" for="pickup-date">3. 픽업(행사) 희망일</label>
+<input class="w-full px-4 py-3 rounded-xl border border-taupe bg-white text-sm text-charcoal focus:outline-none focus:border-wood" id="pickup-date" type="date">
+</div>
+<div>
+<label class="block text-sm font-semibold text-wood mb-2" for="pickup-time">4. 희망 시간</label>
+<input class="w-full px-4 py-3 rounded-xl border border-taupe bg-white text-sm text-charcoal focus:outline-none focus:border-wood" id="pickup-time" type="time" value="14:00">
+</div>
+</div>
+<!-- 무인픽업 체크박스 -->
+<div class="p-3.5 rounded-xl bg-sageLight/70 border border-sage/25 flex items-start gap-3">
+<input class="mt-1 w-4 h-4 accent-wood rounded cursor-pointer" id="unmanned-pickup" type="checkbox">
+<label class="text-xs sm:text-sm text-charcoal cursor-pointer leading-snug" for="unmanned-pickup">
+<strong class="text-wood">영업시간 외 무인픽업 희망</strong><br>
+<span class="text-charcoal/70 text-xs">영업 종료 후 또는 오픈 전 픽업이 필요하신 경우 체크해 주세요.</span>
+</label>
+</div>
+<!-- 5. 선호 색감 / 분위기 -->
+<div>
+<label class="block text-sm font-semibold text-wood mb-2" for="color-tone">5. 선호 색감 / 분위기</label>
+<select class="w-full px-4 py-3 rounded-xl border border-taupe bg-white text-sm text-charcoal focus:outline-none focus:border-wood" id="color-tone">
+<option value="플레로드 추천 (계절 믹스)">플레로드 추천 (계절 믹스)</option>
+<option value="화사한 핑크 &amp; 피치 톤">화사한 핑크 &amp; 피치 톤</option>
+<option value="깨끗한 화이트 &amp; 그린 톤">깨끗한 화이트 &amp; 그린 톤</option>
+<option value="로맨틱 레드 &amp; 버건디 톤">로맨틱 레드 &amp; 버건디 톤</option>
+<option value="상큼한 옐로우 &amp; 오렌지 톤">상큼한 옐로우 &amp; 오렌지 톤</option>
+</select>
+</div>
+<!-- 6. 추가 요청사항 -->
+<div>
+<label class="block text-sm font-semibold text-wood mb-2" for="extra-note">6. 용도 및 추가 요청사항 (선택)</label>
+<input class="w-full px-4 py-3 rounded-xl border border-taupe bg-white text-sm text-charcoal focus:outline-none focus:border-wood" id="extra-note" placeholder="예: 기념일 선물, 메시지 카드 문구, 차량 차종(트렁크 프로포즈 시) 등" type="text">
+</div>
+</div>
+<!-- 오른쪽: 실시간 생성된 예약 양식 미리보기 & 전송 버튼 -->
+<div class="lg:col-span-5 flex flex-col justify-between bg-sand rounded-2xl p-6 border border-taupe">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="text-xs font-semibold uppercase tracking-wider text-wood">자동 생성된 예약 문의서</span>
+<span class="text-[11px] px-2 py-0.5 rounded bg-wood/10 text-wood font-medium">복사 후 전송</span>
+</div>
+<textarea class="w-full p-4 rounded-xl bg-white border border-taupe text-xs sm:text-sm text-charcoal leading-relaxed focus:outline-none resize-none font-sans" id="generated-message" readonly="" rows="12"></textarea>
+</div>
+<div class="space-y-2.5 mt-5">
+<button class="w-full py-3.5 px-4 rounded-xl bg-wood hover:bg-woodDark text-white font-medium text-sm transition-all shadow-sm flex items-center justify-center gap-2" onclick="copyReservationText()" type="button">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="copy" aria-hidden="true" class="lucide lucide-copy w-4 h-4"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
+<span>예약 문의서 복사하기</span>
+</button>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-2"><a class="py-3 px-2 rounded-xl bg-[#FEE500] hover:bg-[#FADA0A] text-[#191919] font-medium text-xs sm:text-sm transition-colors flex items-center justify-center gap-1.5 shadow-sm" href="https://pf.kakao.com" onclick="copyReservationText(true)" rel="noopener noreferrer" target="_blank"><svg class="w-4 h-4 shrink-0 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 3C6.477 3 2 6.477 2 10.765c0 2.76 1.83 5.176 4.606 6.545-.2.748-.727 2.716-.832 3.136-.13.52.19.513.4.373.167-.11 2.658-1.808 3.73-2.54.686.098 1.385.146 2.096.146 5.523 0 10-3.477 10-7.765S17.523 3 12 3z"></path></svg><span>카카오톡 문의</span></a><a class="py-3 px-2 rounded-xl bg-[#03C75A] hover:bg-[#02b350] text-white font-medium text-xs sm:text-sm transition-colors flex items-center justify-center gap-1.5 shadow-sm" href="https://talk.naver.com" onclick="copyReservationText(true)" rel="noopener noreferrer" target="_blank"><span class="font-extrabold text-sm leading-none">N</span><span>네이버 톡톡</span></a><a class="py-3 px-2 rounded-xl bg-white hover:bg-cream border border-taupe text-wood font-medium text-xs sm:text-sm transition-colors flex items-center justify-center gap-1.5" href="https://www.instagram.com/fleuroad_atelier" onclick="copyReservationText(true)" rel="noopener noreferrer" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-instagram w-4 h-4"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg><span>인스타 DM</span></a><a class="py-3 px-2 rounded-xl bg-white hover:bg-cream border border-taupe text-wood font-medium text-xs sm:text-sm transition-colors flex items-center justify-center gap-1.5" href="sms:0507-1353-5040" onclick="copyReservationText(true)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="message-square" aria-hidden="true" class="lucide lucide-message-square w-4 h-4"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"></path></svg><span>문자 상담</span></a></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 오시는 길 & 영업시간 (Location & Hours) -->
+<section class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto" id="location">
+<div class="text-center max-w-2xl mx-auto mb-16">
+<span class="text-xs font-semibold tracking-[0.25em] text-sage uppercase">Location &amp; Hours</span>
+<h2 class="font-serif-kr text-2xl sm:text-4xl text-wood mt-2 mb-3">매장 안내 및 오시는 길</h2>
+<p class="text-sm sm:text-base text-charcoal/75">세종시 보람동 대방디엠시티 상가 C동 128호에 위치해 있습니다.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+<!-- 좌측: 요일별 영업시간 표 -->
+<div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border border-taupe shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-serif-kr text-xl font-semibold text-wood flex items-center gap-2">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="clock" aria-hidden="true" class="lucide lucide-clock w-5 h-5 text-sage"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+<span>영업시간 안내</span>
+</h3>
+<span class="px-3 py-1 rounded-full text-xs font-semibold bg-sageLight text-sage" id="live-status-pill">현재 영업 중</span>
+</div>
+<!-- 요일별 스케줄 리스트 (JS로 오늘 요일 자동 하이라이트) -->
+<ul class="space-y-2.5 text-sm" id="hours-list">
+<li class="flex justify-between items-center py-2 px-3 rounded-xl transition-colors" data-day="1">
+<span class="font-medium">월요일</span>
+<span>10:00 - 20:00</span>
+</li>
+<li class="flex justify-between items-center py-2 px-3 rounded-xl transition-colors" data-day="2">
+<span class="font-medium">화요일</span>
+<span>13:00 - 20:00</span>
+</li>
+<li class="flex justify-between items-center py-2 px-3 rounded-xl transition-colors" data-day="3">
+<span class="font-medium">수요일</span>
+<span>10:00 - 20:00</span>
+</li>
+<li class="flex justify-between items-center py-2 px-3 rounded-xl transition-colors" data-day="4">
+<span class="font-medium">목요일</span>
+<span>10:00 - 20:00</span>
+</li>
+<li class="flex justify-between items-center py-2 px-3 rounded-xl transition-colors bg-sand text-wood font-semibold" data-day="5">
+<span class="font-medium">금요일 <span class="ml-1.5 text-[10px] px-1.5 py-0.5 rounded bg-wood text-white">오늘</span></span>
+<span>10:00 - 20:00</span>
+</li>
+<li class="flex justify-between items-center py-2 px-3 rounded-xl transition-colors" data-day="6">
+<span class="font-medium">토요일</span>
+<span>10:00 - 18:00</span>
+</li>
+<li class="flex justify-between items-center py-2 px-3 rounded-xl transition-colors" data-day="0">
+<span class="font-medium">일요일</span>
+<span>11:00 - 15:30</span>
+</li>
+</ul>
+</div>
+<!-- 무인픽업 강조 배너 -->
+<div class="mt-6 p-4 rounded-2xl bg-sageLight border border-sage/30 flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-sage text-white flex items-center justify-center shrink-0">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="key-round" aria-hidden="true" class="lucide lucide-key-round w-5 h-5"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"></path><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"></circle></svg>
+</div>
+<div>
+<p class="text-sm font-semibold text-wood">영업시간 이외에 무인픽업 가능합니다 :)</p>
+<p class="text-xs text-charcoal/75 mt-0.5">사전 예약 후 안내받으신 비밀번호로 편리하게 픽업하세요.</p>
+</div>
+</div>
+</div>
+<!-- 우측: 주소, 연락처, 주차 안내 및 지도 링크 카드 -->
+<div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-taupe shadow-sm flex flex-col justify-between space-y-6">
+<div class="space-y-5">
+<h3 class="font-serif-kr text-xl font-semibold text-wood flex items-center gap-2">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="map-pin" aria-hidden="true" class="lucide lucide-map-pin w-5 h-5 text-sage"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
+<span>매장 위치 &amp; 연락처</span>
+</h3>
+<!-- 주소 블록 -->
+<div class="p-4 rounded-2xl bg-cream border border-taupe/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div>
+<span class="text-xs font-semibold text-sage">도로명 주소</span>
+<p class="text-sm sm:text-base font-medium text-charcoal mt-0.5">세종특별자치시 남세종로 480 대방디엠시티상가 C동 128호</p>
+<p class="text-xs text-charcoal/60 mt-0.5">(지번: 세종시 보람동 738)</p>
+</div>
+<button class="px-3.5 py-2 rounded-xl bg-white hover:bg-sand border border-taupe text-xs font-medium text-wood shrink-0 inline-flex items-center justify-center gap-1.5 transition-colors" onclick="copyText('세종특별자치시 남세종로 480 대방디엠시티상가 C동 128호', '매장 주소가 복사되었습니다.')" type="button">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="copy" aria-hidden="true" class="lucide lucide-copy w-3.5 h-3.5"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
+<span>주소 복사</span>
+</button>
+</div>
+<!-- 전화번호 블록 -->
+<div class="p-4 rounded-2xl bg-cream border border-taupe/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div>
+<span class="text-xs font-semibold text-sage">전화 및 문자 상담</span>
+<p class="text-base sm:text-lg font-semibold text-wood mt-0.5">0507-1353-5040</p>
+</div>
+<div class="flex gap-2">
+<button class="px-3.5 py-2 rounded-xl bg-white hover:bg-sand border border-taupe text-xs font-medium text-wood inline-flex items-center gap-1.5 transition-colors" onclick="copyText('0507-1353-5040', '전화번호가 복사되었습니다.')" type="button">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="copy" aria-hidden="true" class="lucide lucide-copy w-3.5 h-3.5"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
+<span>번호 복사</span>
+</button>
+<a class="px-4 py-2 rounded-xl bg-wood hover:bg-woodDark text-white text-xs font-medium inline-flex items-center gap-1.5 transition-colors" href="tel:0507-1353-5040">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="phone-call" aria-hidden="true" class="lucide lucide-phone-call w-3.5 h-3.5"><path d="M13 2a9 9 0 0 1 9 9"></path><path d="M13 6a5 5 0 0 1 5 5"></path><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg>
+<span>전화 걸기</span>
+</a>
+</div>
+</div>
+<!-- 주차 및 찾아오시는 법 안내 -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+<div class="p-4 rounded-2xl bg-sand/60 border border-taupe/50">
+<p class="font-semibold text-wood mb-1 flex items-center gap-1.5">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="car" aria-hidden="true" class="lucide lucide-car w-4 h-4 text-sage"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"></path><circle cx="7" cy="17" r="2"></circle><path d="M9 17h6"></path><circle cx="17" cy="17" r="2"></circle></svg> 주차 안내
+                            </p>
+<p class="text-charcoal/75 leading-relaxed">대방디엠시티 상가 전용 주차장을 편리하게 이용하실 수 있습니다.</p>
+</div>
+<div class="p-4 rounded-2xl bg-sand/60 border border-taupe/50">
+<p class="font-semibold text-wood mb-1 flex items-center gap-1.5">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="compass" aria-hidden="true" class="lucide lucide-compass w-4 h-4 text-sage"><circle cx="12" cy="12" r="10"></circle><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"></path></svg> 매장 위치 팁
+                            </p>
+<p class="text-charcoal/75 leading-relaxed">세종시청 및 보람동 행정복지센터 인근 대방디엠시티 상가 C동 1층 128호입니다.</p>
+</div>
+</div>
+</div>
+<!-- 외부 채널 바로가기 버튼 그룹 (네이버 지도 / 네이버 블로그 / 인스타그램) -->
+<div class="pt-4 border-t border-taupe grid grid-cols-1 sm:grid-cols-3 gap-3">
+<a class="py-3.5 px-4 rounded-xl bg-[#03C75A] hover:bg-[#02b350] text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-sm" href="https://map.naver.com/p/search/%EC%84%B8%EC%A2%85%20%EB%B3%B4%EB%9E%8C%EB%8F%99%20%ED%94%8C%EB%A0%88%EB%A1%9C%EB%93%9C" rel="noopener noreferrer" target="_blank">
+<span class="font-extrabold text-base leading-none">N</span>
+<span>네이버 지도 길찾기</span>
+</a>
+<a class="py-3.5 px-4 rounded-xl bg-sand hover:bg-taupe text-wood font-semibold text-xs sm:text-sm border border-taupe flex items-center justify-center gap-2 transition-all" href="https://blog.naver.com/fleuroad" rel="noopener noreferrer" target="_blank">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="book-open" aria-hidden="true" class="lucide lucide-book-open w-4 h-4"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></svg>
+<span>플레로드 네이버 블로그</span>
+</a>
+<a class="py-3.5 px-4 rounded-xl bg-wood hover:bg-woodDark text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-sm" href="https://www.instagram.com/fleuroad_atelier" rel="noopener noreferrer" target="_blank">
+<i class="w-4 h-4" data-lucide="instagram"></i>
+<span>인스타그램 공식계정</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- 푸터 -->
+<footer class="bg-woodDark text-cream/80 py-14 px-4 sm:px-6 lg:px-8">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+<div>
+<p class="font-display text-2xl font-semibold tracking-[0.2em] text-white">FLEUROAD</p>
+<p class="text-xs text-cream/60 mt-2">
+                    상호명: 플레로드 (FLEUROAD) | 세종꽃집 · 보람동꽃집 · 세종프로포즈꽃집 · 트렁크프로포즈
+                </p>
+<p class="text-xs text-cream/60 mt-1">
+                    주소: 세종특별자치시 남세종로 480 대방디엠시티상가 C동 128호 (보람동 738) | 전화: 0507-1353-5040
+                </p>
+<p class="text-xs text-sageLight/80 mt-2">
+                    * 영업시간 이외에 사전 예약을 통한 무인픽업이 가능합니다.
+                </p>
+</div>
+<div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+<a class="px-4 py-2 rounded-full border border-cream/25 hover:border-white text-xs text-white transition-colors" href="https://www.instagram.com/fleuroad_atelier" rel="noopener noreferrer" target="_blank">
+                    Instagram @fleuroad_atelier
+                </a>
+<a class="px-4 py-2 rounded-full border border-cream/25 hover:border-white text-xs text-white transition-colors" href="https://map.naver.com/p/search/%EC%84%B8%EC%A2%85%20%EB%B3%B4%EB%9E%8C%EB%8F%99%20%ED%94%8C%EB%A0%88%EB%A1%9C%EB%93%9C" rel="noopener noreferrer" target="_blank">
+                    네이버 플레이스
+                </a>
+</div>
+</div>
+<div class="max-w-7xl mx-auto mt-8 pt-6 border-t border-white/10 text-[11px] text-cream/40 flex flex-col sm:flex-row justify-between gap-2">
+<span>© FLEUROAD Flower Atelier. All rights reserved.</span>
+<span>Sejong-si, Boram-dong</span>
+</div>
+</footer>
+<!-- 모바일 하단 고정 퀵 액션 바 -->
+<div class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-cream/95 backdrop-blur-md border-t border-taupe px-4 py-2.5 flex items-center gap-2 shadow-lg"><a class="flex-1 py-2 rounded-lg bg-sand border border-taupe text-wood text-[11px] font-semibold flex items-center justify-center gap-1" href="tel:0507-1353-5040"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="phone" aria-hidden="true" class="lucide lucide-phone w-3.5 h-3.5"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg><span>전화</span></a><a class="flex-1 py-2 rounded-lg bg-[#03C75A] text-white text-[11px] font-semibold flex items-center justify-center gap-1 shadow-sm" href="https://talk.naver.com" rel="noopener noreferrer" target="_blank"><span class="font-extrabold text-xs leading-none">N</span><span>톡톡</span></a><a class="flex-1 py-2 rounded-lg bg-[#FEE500] text-[#191919] text-[11px] font-semibold flex items-center justify-center gap-1 shadow-sm" href="https://pf.kakao.com" rel="noopener noreferrer" target="_blank"><svg class="w-3 h-3 fill-current shrink-0" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 3C6.477 3 2 6.477 2 10.765c0 2.76 1.83 5.176 4.606 6.545-.2.748-.727 2.716-.832 3.136-.13.52.19.513.4.373.167-.11 2.658-1.808 3.73-2.54.686.098 1.385.146 2.096.146 5.523 0 10-3.477 10-7.765S17.523 3 12 3z"></path></svg><span>카톡</span></a><a class="flex-1 py-2 rounded-lg bg-sand border border-taupe text-wood text-[11px] font-semibold flex items-center justify-center gap-1" href="https://www.instagram.com/fleuroad_atelier" rel="noopener noreferrer" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-instagram w-3.5 h-3.5"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg><span>인스타</span></a><a class="flex-[1.2] py-2 rounded-lg bg-wood text-white text-[11px] font-semibold flex items-center justify-center gap-1 shadow-sm" href="#reservation"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="calendar-check" aria-hidden="true" class="lucide lucide-calendar-check w-3.5 h-3.5"><path d="M8 2v3"></path><path d="M16 2v3"></path><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18"></path><path d="m9 15 2 2 4-4"></path></svg><span>간편예약</span></a></div>
+<!-- 라이트박스 모달 (갤러리 확대 보기) -->
+<div class="fixed inset-0 z-50 hidden bg-charcoal/90 backdrop-blur-sm flex items-center justify-center p-4" id="lightbox-modal" onclick="closeLightbox(event)">
+<div class="relative max-w-2xl w-full bg-cream rounded-3xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+<button aria-label="닫기" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-charcoal/60 hover:bg-charcoal text-white flex items-center justify-center transition-colors" onclick="closeLightbox()" type="button">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" aria-hidden="true" class="lucide lucide-x w-5 h-5"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+</button>
+<img alt="확대 이미지" class="w-full max-h-[70vh] object-cover" id="lightbox-img" src="">
+<div class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<span class="text-xs font-semibold text-sage uppercase tracking-wider" id="lightbox-cat"></span>
+<h4 class="font-serif-kr text-xl font-medium text-wood mt-0.5" id="lightbox-title"></h4>
+</div>
+<a class="px-5 py-2.5 rounded-full bg-wood text-white text-xs sm:text-sm font-medium text-center hover:bg-woodDark transition-colors" href="#reservation" onclick="closeLightbox()">
+                    이 스타일로 예약 문의하기
+                </a>
+</div>
+</div>
+</div>
+<!-- 토스트 알림 컨테이너 -->
+<div class="fixed bottom-20 md:bottom-8 left-1/2 -translate-x-1/2 z-50 pointer-events-none" id="toast-container"></div>
+<!-- JavaScript 로직 -->
+<script>
+        // Lucide 아이콘 초기화
+        lucide.createIcons();
+
+        // 1. 모바일 메뉴 토글
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        }
+
+        // 2. 실시간 영업시간 및 상태 계산 로직
+        const businessHours = {
+            0: { name: '일요일', open: 11 * 60, close: 15 * 60 + 30, text: '11:00 - 15:30' },
+            1: { name: '월요일', open: 10 * 60, close: 20 * 60, text: '10:00 - 20:00' },
+            2: { name: '화요일', open: 13 * 60, close: 20 * 60, text: '13:00 - 20:00' },
+            3: { name: '수요일', open: 10 * 60, close: 20 * 60, text: '10:00 - 20:00' },
+            4: { name: '목요일', open: 10 * 60, close: 20 * 60, text: '10:00 - 20:00' },
+            5: { name: '금요일', open: 10 * 60, close: 20 * 60, text: '10:00 - 20:00' },
+            6: { name: '토요일', open: 10 * 60, close: 18 * 60, text: '10:00 - 18:00' }
+        };
+
+        function updateBusinessStatus() {
+            const now = new Date();
+            const day = now.getDay();
+            const currentMinutes = now.getHours() * 60 + now.getMinutes();
+            const todaySchedule = businessHours[day];
+
+            const isOpen = currentMinutes >= todaySchedule.open && currentMinutes < todaySchedule.close;
+
+            const headerText = document.getElementById('header-status-text');
+            const mobileText = document.getElementById('mobile-status-text');
+            const livePill = document.getElementById('live-status-pill');
+
+            if (isOpen) {
+                const closeHour = Math.floor(todaySchedule.close / 60);
+                const closeMin = String(todaySchedule.close % 60).padStart(2, '0');
+                const statusMsg = `영업 중 · ${closeHour}:${closeMin} 마감`;
+                if (headerText) headerText.textContent = statusMsg;
+                if (mobileText) mobileText.textContent = `${statusMsg} (무인픽업 가능)`;
+                if (livePill) {
+                    livePill.textContent = '현재 영업 중';
+                    livePill.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-sageLight text-sage';
+                }
+            } else {
+                const statusMsg = `영업 종료 · 무인픽업 예약 가능`;
+                if (headerText) headerText.textContent = statusMsg;
+                if (mobileText) mobileText.textContent = statusMsg;
+                if (livePill) {
+                    livePill.textContent = '영업 외 (무인픽업 가능)';
+                    livePill.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-sand text-wood';
+                }
+            }
+
+            // 요일별 리스트에서 오늘 요일 강조
+            const listItems = document.querySelectorAll('#hours-list li');
+            listItems.forEach(item => {
+                if (parseInt(item.dataset.day, 10) === day) {
+                    item.classList.add('bg-sand', 'text-wood', 'font-semibold');
+                    const label = item.querySelector('span:first-child');
+                    if (label && !label.textContent.includes('오늘')) {
+                        label.innerHTML = `${todaySchedule.name} <span class="ml-1.5 text-[10px] px-1.5 py-0.5 rounded bg-wood text-white">오늘</span>`;
+                    }
+                }
+            });
+        }
+
+        updateBusinessStatus();
+
+        // 3. 포트폴리오 갤러리 필터링
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const galleryCards = document.querySelectorAll('.gallery-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('active', 'bg-wood', 'text-white');
+                    b.classList.add('bg-sand', 'text-wood');
+                });
+                btn.classList.add('active', 'bg-wood', 'text-white');
+                btn.classList.remove('bg-sand', 'text-wood');
+
+                const filter = btn.dataset.filter;
+                galleryCards.forEach(card => {
+                    if (filter === 'all' || card.dataset.category === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 4. 라이트박스 모달
+        const lightboxModal = document.getElementById('lightbox-modal');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxTitle = document.getElementById('lightbox-title');
+        const lightboxCat = document.getElementById('lightbox-cat');
+
+        function openLightbox(cardElement) {
+            const img = cardElement.querySelector('img');
+            const title = cardElement.querySelector('h4').textContent;
+            const cat = cardElement.querySelector('span').textContent;
+
+            lightboxImg.src = img.src;
+            lightboxTitle.textContent = title;
+            lightboxCat.textContent = cat;
+            lightboxModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox(event) {
+            if (!event || event.target === lightboxModal || event.currentTarget.tagName === 'BUTTON' || event.currentTarget.tagName === 'A') {
+                lightboxModal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+        }
+
+        // 5. 상품 및 가격 데이터 & 간편 예약 문의서 자동 생성기
+        const fleuroadMenuData = {
+            '꽃다발': [
+                { name: '꽃다발 S', price: '40,000원', badge: '' },
+                { name: '꽃다발 M (기본)', price: '60,000원', badge: '기본' },
+                { name: '시그니처 꽃다발 (추천)', price: '80,000원', badge: '추천' },
+                { name: '꽃다발 L', price: '100,000원', badge: '' }
+            ],
+            '꽃바구니': [
+                { name: '꽃바구니 S', price: '70,000원', badge: '' },
+                { name: '꽃바구니 M (기본)', price: '100,000원', badge: '기본' },
+                { name: '꽃바구니 L', price: '130,000원', badge: '' },
+                { name: '꽃바구니 XL', price: '200,000원', badge: '' }
+            ],
+            '프로포즈 & 웨딩': [
+                { name: '프로포즈 꽃다발 (기본)', price: '100,000원', badge: '기본' },
+                { name: '프로포즈 꽃다발 프리미엄 (추천)', price: '150,000원', badge: '추천' },
+                { name: '트렁크 프로포즈', price: '변동 (상담 후 안내)', badge: '' },
+                { name: '부케 (본식용, 촬영용)', price: '변동 (상담 후 안내)', badge: '' }
+            ],
+            '클래스 & 화병꽂이': [
+                { name: '원데이 클래스', price: '변동 (상담 후 안내)', badge: '' },
+                { name: '화병꽂이', price: '변동 (상담 후 안내)', badge: '' }
+            ]
+        };
+
+        let activeCategory = '꽃다발';
+        let selectedItem = { name: '시그니처 꽃다발 (추천)', price: '80,000원' };
+
+        const categoryTabs = document.querySelectorAll('.cat-tab');
+        const menuItemsContainer = document.getElementById('menu-items-container');
+        const selectedPriceBadge = document.getElementById('selected-price-badge');
+        const pickupDateInput = document.getElementById('pickup-date');
+        const pickupTimeInput = document.getElementById('pickup-time');
+        const unmannedCheckbox = document.getElementById('unmanned-pickup');
+        const colorToneSelect = document.getElementById('color-tone');
+        const extraNoteInput = document.getElementById('extra-note');
+        const generatedTextarea = document.getElementById('generated-message');
+
+        // 기본 날짜를 내일로 설정
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        if (pickupDateInput) {
+            pickupDateInput.value = tomorrow.toISOString().split('T')[0];
+        }
+
+        function renderMenuOptions(category) {
+            activeCategory = category;
+
+            // 카테고리 탭 활성 스타일 업데이트
+            categoryTabs.forEach(tab => {
+                if (tab.dataset.cat === category) {
+                    tab.classList.add('active', 'border-wood', 'bg-wood', 'text-white');
+                    tab.classList.remove('border-taupe', 'bg-white', 'text-charcoal');
+                } else {
+                    tab.classList.remove('active', 'border-wood', 'bg-wood', 'text-white');
+                    tab.classList.add('border-taupe', 'bg-white', 'text-charcoal');
+                }
+            });
+
+            const items = fleuroadMenuData[category] || [];
+            if (!items.some(item => item.name === selectedItem.name)) {
+                const defaultItem = items.find(i => i.badge === '추천') || items[0];
+                if (defaultItem) {
+                    selectedItem = { name: defaultItem.name, price: defaultItem.price };
+                }
+            }
+
+            if (!menuItemsContainer) return;
+            menuItemsContainer.innerHTML = '';
+            items.forEach(item => {
+                const isSelected = item.name === selectedItem.name;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = isSelected
+                    ? 'p-3.5 rounded-xl border-2 border-wood bg-wood text-white text-left transition-all shadow-sm flex flex-col justify-between'
+                    : 'p-3.5 rounded-xl border border-taupe bg-white hover:border-wood/50 text-charcoal text-left transition-all flex flex-col justify-between';
+
+                const badgeHtml = item.badge
+                    ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold ${isSelected ? 'bg-white/20 text-white' : (item.badge === '추천' ? 'bg-sageLight text-sage' : 'bg-sand text-wood')}">${item.badge}</span>`
+                    : '';
+
+                btn.innerHTML = `
+                    <div class="flex items-center justify-between gap-1.5 w-full mb-1">
+                        <span class="font-medium text-xs sm:text-sm leading-snug">${item.name}</span>
+                        ${badgeHtml}
+                    </div>
+                    <span class="text-xs sm:text-sm font-semibold ${isSelected ? 'text-taupe' : 'text-wood'}">${item.price}</span>
+                `;
+
+                btn.addEventListener('click', () => {
+                    selectedItem = { name: item.name, price: item.price };
+                    renderMenuOptions(category);
+                    updateReservationMessage();
+                });
+
+                menuItemsContainer.appendChild(btn);
+            });
+
+            if (selectedPriceBadge) {
+                selectedPriceBadge.textContent = `선택 금액: ${selectedItem.price}`;
+            }
+        }
+
+        function selectMenuItemAndScroll(category, itemName) {
+            const items = fleuroadMenuData[category] || [];
+            const found = items.find(i => i.name === itemName);
+            if (found) {
+                selectedItem = { name: found.name, price: found.price };
+            }
+            renderMenuOptions(category);
+            updateReservationMessage();
+
+            const reservationSection = document.getElementById('reservation');
+            if (reservationSection) {
+                reservationSection.scrollIntoView({ behavior: 'smooth' });
+            }
+            showToast(`'${itemName}' 상품이 예약 양식에 선택되었습니다.`);
+        }
+
+        categoryTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                renderMenuOptions(tab.dataset.cat);
+                updateReservationMessage();
+            });
+        });
+
+        function updateReservationMessage() {
+            if (!pickupDateInput || !generatedTextarea) return;
+            const dateVal = pickupDateInput.value || '미정';
+            const timeVal = pickupTimeInput ? pickupTimeInput.value : '미정';
+            const unmannedText = (unmannedCheckbox && unmannedCheckbox.checked) ? ' (영업시간 외 무인픽업 희망)' : '';
+            const colorVal = colorToneSelect ? colorToneSelect.value : '';
+            const noteVal = (extraNoteInput && extraNoteInput.value.trim()) ? extraNoteInput.value.trim() : '없음';
+
+            const template = `[플레로드 FLEUROAD 예약 문의]
+• 선택 상품: ${selectedItem.name}
+• 상품 가격: ${selectedItem.price}
+• 픽업 희망일시: ${dateVal} ${timeVal}${unmannedText}
+• 선호 색감/무드: ${colorVal}
+• 요청사항: ${noteVal}
+
+안녕하세요! 위 내용으로 예약 가능 여부 상담 부탁드립니다 :)`;
+
+            generatedTextarea.value = template;
+        }
+
+        [pickupDateInput, pickupTimeInput, unmannedCheckbox, colorToneSelect, extraNoteInput].forEach(el => {
+            if (el) {
+                el.addEventListener('input', updateReservationMessage);
+                el.addEventListener('change', updateReservationMessage);
+            }
+        });
+
+        renderMenuOptions(activeCategory);
+        updateReservationMessage();
+
+        // 5-1. 네이버 방문자 리뷰 데이터 및 왼쪽 무한 슬라이드 렌더링
+        const visitorReviews = [
+            {
+                author: 'Abunchofflower',
+                date: '2026.11.12',
+                visit: '1번째 방문 · 영수증 인증',
+                text: '색감도 예쁘고 항상 정성스럽게 만들어주셔서 너무너무 만족스러워요 ♡',
+                tags: ['감각적이에요', '꽃 조합이 예뻐요', '싱싱해요', '포장이 정성스러워요']
+            },
+            {
+                author: '민152',
+                date: '2026.11.07',
+                visit: '1번째 방문 · 영수증 인증',
+                text: '친구한테 추천받아서 방문했습니다! 직접 방문해서 받아보니까 훨씬 더 마음에 들었습니다. 가격대도 자유롭게 선택 가능했고 색상, 크기, 분위기까지 정말 마음에 들게 만들어주셨어요!',
+                tags: ['맞춤 제작을 잘해요', '꽃 조합이 예뻐요', '친절해요']
+            },
+            {
+                author: 'bbanggle2',
+                date: '2026.11.04',
+                visit: '1번째 방문 · 영수증 인증',
+                text: '집에 꽂아두려고 꽃 사러 방문했는데 정말 만족스러웠어요 :) 제 취향에 맞게 추천해 주시고, 원하는 느낌과 예산에 맞춰 가격도 합리적으로 잘 맞춰주셔서 감사했어요.',
+                tags: ['추천을 잘해줘요', '싱싱해요', '친절해요']
+            },
+            {
+                author: '알콩맘521',
+                date: '2026.10.31',
+                visit: '1번째 방문 · 영수증 인증',
+                text: '그림과 어울리는 색감으로 부탁드렸는데 너무 예쁘게 잘해주셔서 선물받은 아이가 좋아했어요. 요청대로 다시 만들어주시고 정말 최고예요👍 보람동에서 제일 예쁜 꽃집 같아요😍',
+                tags: ['감각적이에요', '포장이 정성스러워요', '주차하기 편해요']
+            },
+            {
+                author: 'perime',
+                date: '2026.10.31',
+                visit: '1번째 방문 · 영수증 인증',
+                text: '너무너무 예쁩니다~ 사장님도 친절하셔서 너무 좋았어요^^',
+                tags: ['꽃 조합이 예뻐요', '싱싱해요', '맞춤 제작을 잘해요']
+            },
+            {
+                author: 'ppa****',
+                date: '2026.10.30',
+                visit: '1번째 방문 · 영수증 인증',
+                text: '진짜 엄청 이쁘게 잘해주셨어요. 가격도 엄청 합리적이에요. 꽃다발 산 곳 중에 여기가 제일 이쁜 거 같아요. 이쁘게 해주셔서 감사합니다!🙇‍♂️😍',
+                tags: ['감각적이에요', '싱싱해요', '포장이 정성스러워요']
+            },
+            {
+                author: '기복e',
+                date: '2026.10.29',
+                visit: '2번째 방문 · 영수증 인증',
+                text: '다른 꽃집은 1-2일이면 시드는데 플레로드는 정말 꽃이 오래가요! 꽃 소재도 너무 센스가 좋아서 꽃 선물할 때 무조건 여기만 다녀요. 화분 맛집이기도 해요 ㅎㅎ',
+                tags: ['싱싱해요', '감각적이에요', '친절해요']
+            },
+            {
+                author: '승풍파랑4510',
+                date: '2026.10.25',
+                visit: '1번째 방문 · 영수증 인증',
+                text: '까다롭게 주문했는데 너무 센스있고 예쁘게 잘 만들어주셔서 감사합니다. ^^',
+                tags: ['감각적이에요', '꽃 조합이 예뻐요']
+            },
+            {
+                author: '가위51',
+                date: '2026.10.09',
+                visit: '영수증 인증',
+                text: '한송이씩 선물하고 싶은 분들께 완전 추천드립니다^^ 사장님 넘 친절하시구 꽃 조합도 환상적이에요!!! 꽃선물은 무조건 플레로드!',
+                tags: ['꽃 조합이 예뻐요', '친절해요', '포장이 정성스러워요']
+            }
+        ];
+
+        function renderReviewsMarquee() {
+            const track = document.getElementById('reviews-marquee-track');
+            if (!track) return;
+
+            const doubledReviews = [...visitorReviews, ...visitorReviews];
+
+            track.innerHTML = doubledReviews.map(rev => `
+                <article class="w-[300px] sm:w-[360px] shrink-0 bg-white rounded-3xl p-6 border border-taupe shadow-sm flex flex-col justify-between hover:border-wood/40 transition-colors">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-full bg-sand text-wood font-serif-kr font-semibold text-xs flex items-center justify-center">
+                                    ${rev.author.slice(0, 1).toUpperCase()}
+                                </div>
+                                <div>
+                                    <p class="text-xs sm:text-sm font-semibold text-charcoal leading-none">${rev.author}</p>
+                                    <p class="text-[11px] text-charcoal/50 mt-1">${rev.date} · ${rev.visit}</p>
+                                </div>
+                            </div>
+                            <span class="text-amber-500 text-xs font-bold tracking-tight">★★★★★</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-charcoal/85 leading-relaxed line-clamp-4 mb-4">
+                            "${rev.text}"
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 pt-3 border-t border-taupe/50">
+                        ${rev.tags.map(tag => `<span class="px-2.5 py-1 rounded-lg bg-sand/90 text-wood text-[11px] font-medium">${tag}</span>`).join('')}
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        renderReviewsMarquee();
+
+        // 6. 클립보드 복사 유틸리티
+        function copyText(text, toastMsg) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(toastMsg || '클립보드에 복사되었습니다.');
+            } catch (err) {
+                showToast('복사에 실패했습니다. 직접 선택하여 복사해 주세요.');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function copyReservationText(isRedirect = false) {
+            const text = generatedTextarea.value;
+            const msg = isRedirect
+                ? '예약 문의서가 복사되었습니다! 열린 창에 붙여넣기 해주세요.'
+                : '예약 문의서가 복사되었습니다. 인스타 DM 또는 문자로 전송해 주세요!';
+            copyText(text, msg);
+        }
+
+        // 7. 토스트 메시지 알림
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const toast = document.createElement('div');
+            toast.className = 'toast-enter px-5 py-3 rounded-full bg-woodDark text-white text-xs sm:text-sm font-medium shadow-xl flex items-center gap-2 whitespace-nowrap';
+            toast.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4 text-sageLight"></i><span>${message}</span>`;
+            container.innerHTML = '';
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => {
+                    if (container.contains(toast)) container.removeChild(toast);
+                }, 300);
+            }, 3000);
+        }
+    </script>
+
+
+
+
+
+
+
+
+
+</body></html>
