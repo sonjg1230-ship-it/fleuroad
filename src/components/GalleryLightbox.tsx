@@ -39,18 +39,18 @@ export function GalleryLightbox({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative max-w-2xl w-full bg-cream rounded-3xl overflow-hidden shadow-2xl border border-taupe"
+        className="relative max-w-2xl w-full max-h-[90dvh] overflow-y-auto bg-cream rounded-2xl sm:rounded-3xl shadow-2xl border border-taupe"
       >
         <button
           type="button"
           aria-label="확대 보기 닫기"
           onClick={onClose}
-          className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-charcoal/65 hover:bg-charcoal text-white flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          className="absolute top-3 right-3 sm:top-4 sm:right-4 z-10 w-11 h-11 rounded-full bg-charcoal/70 hover:bg-charcoal text-white flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
         >
           <X className="w-5 h-5" />
         </button>
 
-        <div className="bg-sand aspect-[4/3] sm:aspect-[16/11] w-full overflow-hidden">
+        <div className="bg-sand aspect-[4/3] sm:aspect-[16/11] max-h-[46dvh] w-full overflow-hidden">
           <FloralImage
             src={work.image}
             alt={work.title}
@@ -59,14 +59,14 @@ export function GalleryLightbox({
           />
         </div>
 
-        <div className="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-5">
+        <div className="p-5 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-5">
           <div className="space-y-1.5">
             <p className="text-xs font-medium text-sage tracking-wider uppercase">
               {work.categoryLabel}
             </p>
             <h3
               id="lightbox-title"
-              className="font-serif-kr text-xl sm:text-2xl font-medium text-wood"
+              className="font-serif-kr text-lg sm:text-2xl font-medium text-wood"
             >
               {work.title}
             </h3>
@@ -76,7 +76,7 @@ export function GalleryLightbox({
           <button
             type="button"
             onClick={() => onReserveWork(work)}
-            className="px-5 py-3 rounded-full bg-wood hover:bg-wood-dark text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wood"
+            className="w-full sm:w-auto min-h-[46px] px-5 py-3 rounded-full bg-wood hover:bg-wood-dark text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wood"
           >
             <CalendarCheck className="w-4 h-4" />
             <span>이 스타일로 예약하기</span>

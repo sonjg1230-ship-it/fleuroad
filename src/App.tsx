@@ -12,8 +12,10 @@ import {
   Instagram,
   KeyRound,
   MapPin,
+  Pause,
   Phone,
   PhoneCall,
+  Play,
 } from 'lucide-react';
 import {
   ABOUT_IMAGE,
@@ -177,33 +179,33 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen bg-cream text-charcoal pb-16 md:pb-0">
+    <div className="min-h-screen bg-cream text-charcoal pb-20 md:pb-0">
       <Navbar liveStatus={liveBusinessStatus} />
 
       <main>
         {/* 1. Hero Section */}
-        <section className="relative min-h-[86vh] pt-24 pb-20 flex items-center justify-center overflow-hidden">
+        <section className="relative min-h-[78svh] sm:min-h-[86vh] pt-20 pb-14 sm:pt-24 sm:pb-20 flex items-center justify-center overflow-hidden">
           <div className="absolute inset-0 z-0">
             <FloralImage
               src={HERO_IMAGE}
               alt="플레로드 꽃집 아틀리에에서 파스텔 꽃다발을 든 모습"
               fallbackTitle="FLEUROAD ATELIER"
-              className="w-full h-full object-cover object-[50%_22%]"
+              className="w-full h-full object-cover object-[56%_18%] sm:object-[50%_22%]"
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-charcoal/60 via-charcoal/40 to-cream" />
+            <div className="absolute inset-0 bg-gradient-to-b from-charcoal/65 via-charcoal/45 to-cream" />
           </div>
 
-          <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center text-white mt-4">
-            <p className="text-xs sm:text-sm font-medium tracking-[0.18em] text-white/90 mb-5">
+          <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center text-white mt-2 sm:mt-4 w-full">
+            <p className="text-[11px] sm:text-sm font-medium tracking-[0.12em] sm:tracking-[0.18em] text-white/90 mb-4 sm:mb-5">
               세종시 보람동 감성 플라워 스튜디오 · 24시 무인픽업 가능
             </p>
 
             <h1
               style={{
-                fontSize: 'clamp(2.25rem, 4.5vw, 3.75rem)',
+                fontSize: 'clamp(1.85rem, 6vw, 3.75rem)',
                 textWrap: 'balance',
               }}
-              className="font-serif-kr font-normal leading-[1.22] tracking-tight mb-6 drop-shadow-sm"
+              className="font-serif-kr font-normal leading-[1.24] tracking-tight mb-4 sm:mb-6 drop-shadow-sm"
             >
               마음이 머무는 가장 아름다운 길,
               <br />
@@ -212,24 +214,24 @@ export default function App() {
               </span>
             </h1>
 
-            <p className="text-sm sm:text-lg text-white/90 max-w-2xl mx-auto font-light leading-relaxed mb-10">
+            <p className="text-sm sm:text-lg text-white/90 max-w-2xl mx-auto font-light leading-relaxed mb-7 sm:mb-10">
               특별한 날의 설렘을 담는 맞춤 꽃다발과 꽃바구니부터
-              <br className="hidden sm:inline" />
+              <br className="hidden sm:inline" />{' '}
               잊지 못할 순간을 위한 <strong>프로포즈 · 트렁크 프로포즈</strong>
               까지 정성을 다해 디자인합니다.
             </p>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-3.5 max-w-sm sm:max-w-none mx-auto">
               <a
                 href="#reservation"
-                className="w-full sm:w-auto px-8 py-4 rounded-full bg-wood hover:bg-wood-dark text-white font-medium text-sm sm:text-base transition-colors shadow-lg inline-flex items-center justify-center gap-2 whitespace-nowrap"
+                className="w-full sm:w-auto min-h-[48px] px-7 sm:px-8 py-3.5 sm:py-4 rounded-full bg-wood hover:bg-wood-dark text-white font-medium text-sm sm:text-base transition-colors shadow-lg inline-flex items-center justify-center gap-2 whitespace-nowrap"
               >
-                <CalendarCheck className="w-4 h-4" />
+                <CalendarCheck className="w-4 h-4 shrink-0" />
                 <span>온라인 꽃 예약하기</span>
               </a>
               <a
                 href="#location"
-                className="w-full sm:w-auto px-6 py-4 rounded-full bg-charcoal/70 hover:bg-charcoal/85 backdrop-blur-md border border-white/30 text-white text-sm sm:text-base transition-colors shadow-md inline-flex items-center justify-center gap-2.5 whitespace-nowrap"
+                className="w-full sm:w-auto min-h-[48px] px-4 sm:px-6 py-3 sm:py-4 rounded-full bg-charcoal/75 hover:bg-charcoal/90 backdrop-blur-md border border-white/30 text-white text-xs sm:text-base transition-colors shadow-md inline-flex flex-wrap sm:flex-nowrap items-center justify-center gap-x-2 gap-y-0.5 sm:whitespace-nowrap"
               >
                 <Clock className="w-4 h-4 text-taupe shrink-0" />
                 <span className="font-semibold">
@@ -245,7 +247,7 @@ export default function App() {
               </a>
               <a
                 href="#services"
-                className="w-full sm:w-auto px-7 py-4 rounded-full bg-white/92 hover:bg-white text-wood font-medium text-sm sm:text-base transition-colors shadow-sm inline-flex items-center justify-center whitespace-nowrap"
+                className="w-full sm:w-auto min-h-[48px] px-7 py-3.5 sm:py-4 rounded-full bg-white/92 hover:bg-white text-wood font-medium text-sm sm:text-base transition-colors shadow-sm inline-flex items-center justify-center whitespace-nowrap"
               >
                 상품 · 가격표 보기
               </a>
@@ -256,11 +258,11 @@ export default function App() {
         {/* 2. Brand Philosophy & Atelier Introduction */}
         <section
           id="about"
-          className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-[1200px] mx-auto"
+          className="py-14 sm:py-22 lg:py-28 px-4 sm:px-6 lg:px-8 max-w-[1200px] mx-auto"
         >
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-stretch">
             <div className="lg:col-span-5">
-              <div className="h-full min-h-[380px] aspect-[3/4] lg:aspect-auto rounded-3xl overflow-hidden bg-sand border border-taupe/70">
+              <div className="h-full min-h-[280px] sm:min-h-[380px] aspect-[4/5] sm:aspect-[3/4] lg:aspect-auto rounded-2xl sm:rounded-3xl overflow-hidden bg-sand border border-taupe/70">
                 <FloralImage
                   src={ABOUT_IMAGE}
                   alt="플레로드 아틀리에의 피치와 아이보리 정원 장미 화병 연출"
@@ -330,10 +332,10 @@ export default function App() {
         {/* 3. Signature Services & Price Guide */}
         <section
           id="services"
-          className="py-20 sm:py-28 bg-sand/70 border-y border-taupe/60"
+          className="py-14 sm:py-22 lg:py-28 bg-sand/70 border-y border-taupe/60"
         >
           <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-2xl mx-auto mb-14">
+            <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
               <p className="text-xs font-semibold tracking-[0.25em] text-sage uppercase">
                 Menu &amp; Price Guide
               </p>
@@ -343,13 +345,13 @@ export default function App() {
               <p className="text-sm sm:text-base text-charcoal/75">
                 원하시는 상품을 클릭하시면 아래 예약 신청란에 자동으로
                 선택됩니다.
-                <br className="hidden sm:inline" />
+                <br className="hidden sm:inline" />{' '}
                 계절 생화 사입 상황에 따라 가장 아름다운 꽃으로 맞춤 디자인해
                 드립니다.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 lg:gap-8">
               {CATEGORIES_ORDER.map((category) => {
                 const items = MENU_ITEMS.filter(
                   (item) => item.category === category
@@ -359,12 +361,12 @@ export default function App() {
                 return (
                   <div
                     key={category}
-                    className="bg-cream rounded-3xl p-6 sm:p-8 border border-taupe flex flex-col justify-between"
+                    className="bg-cream rounded-2xl sm:rounded-3xl p-5 sm:p-8 border border-taupe flex flex-col justify-between"
                   >
                     <div>
-                      <div className="flex items-baseline justify-between pb-4 mb-5 border-b border-taupe">
+                      <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-3 pb-3.5 sm:pb-4 mb-4 sm:mb-5 border-b border-taupe">
                         <div>
-                          <h3 className="font-serif-kr text-xl font-semibold text-wood">
+                          <h3 className="font-serif-kr text-lg sm:text-xl font-semibold text-wood">
                             {category}
                           </h3>
                           <p className="text-xs text-charcoal/55 mt-0.5">
@@ -384,19 +386,19 @@ export default function App() {
                               <button
                                 type="button"
                                 onClick={() => handleSelectMenuItem(item, true)}
-                                className={`w-full text-left p-4 rounded-2xl border transition-colors flex items-center justify-between gap-4 group ${
+                                className={`w-full min-h-[56px] text-left p-3.5 sm:p-4 rounded-2xl border transition-colors flex items-center justify-between gap-2.5 sm:gap-4 group ${
                                   isRecommended
                                     ? 'bg-sage-light/55 hover:bg-sage-light border-sage/35 hover:border-wood'
                                     : 'bg-white hover:bg-sand/70 border-taupe/70 hover:border-wood/50'
                                 }`}
                               >
-                                <div className="min-w-0">
-                                  <div className="flex items-center gap-2">
+                                <div className="min-w-0 flex-1">
+                                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                                     <span className="font-medium text-charcoal group-hover:text-wood text-sm sm:text-base">
                                       {item.name}
                                     </span>
                                     {item.highlight && (
-                                      <span className="text-[11px] font-semibold text-sage">
+                                      <span className="text-[11px] font-semibold text-sage whitespace-nowrap">
                                         · {item.highlight}
                                       </span>
                                     )}
@@ -405,8 +407,8 @@ export default function App() {
                                     {item.description}
                                   </p>
                                 </div>
-                                <div className="flex items-center gap-1.5 shrink-0">
-                                  <span className="font-semibold text-wood text-sm sm:text-base tabular-nums whitespace-nowrap">
+                                <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+                                  <span className="font-semibold text-wood text-xs sm:text-base tabular-nums whitespace-nowrap">
                                     {item.priceLabel}
                                   </span>
                                   <ChevronRight className="w-4 h-4 text-taupe group-hover:text-wood transition-colors" />
@@ -445,9 +447,9 @@ export default function App() {
         {/* 4. Portfolio Archive Gallery */}
         <section
           id="gallery"
-          className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-[1200px] mx-auto"
+          className="py-14 sm:py-22 lg:py-28 px-4 sm:px-6 lg:px-8 max-w-[1200px] mx-auto"
         >
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-5 sm:gap-6">
             <div>
               <p className="text-xs font-semibold tracking-[0.25em] text-sage uppercase">
                 Portfolio
@@ -460,7 +462,7 @@ export default function App() {
             <div
               role="group"
               aria-label="포트폴리오 카테고리 필터"
-              className="flex flex-wrap gap-2"
+              className="flex items-center gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap pb-1 sm:pb-0"
             >
               {GALLERY_FILTERS.map((filter) => {
                 const active = galleryFilter === filter.id;
@@ -469,7 +471,7 @@ export default function App() {
                     key={filter.id}
                     type="button"
                     onClick={() => setGalleryFilter(filter.id)}
-                    className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
+                    className={`min-h-[40px] px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
                       active
                         ? 'bg-wood text-white'
                         : 'bg-sand text-wood hover:bg-taupe'
@@ -482,7 +484,7 @@ export default function App() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
             {filteredWorks.map((work) => (
               <article
                 key={work.id}
@@ -500,20 +502,20 @@ export default function App() {
                       fallbackTitle={work.title}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                     />
-                    <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-charcoal/55 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                    <div className="hidden sm:flex absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-charcoal/55 to-transparent opacity-0 group-hover:opacity-100 transition-opacity items-end p-4">
                       <span className="text-xs font-medium text-white">
                         크게 보기
                       </span>
                     </div>
                   </div>
-                  <div className="p-5 space-y-1.5">
-                    <p className="text-[11px] font-semibold tracking-wider text-sage uppercase">
+                  <div className="p-3.5 sm:p-5 space-y-1 sm:space-y-1.5">
+                    <p className="text-[10px] sm:text-[11px] font-semibold tracking-wider text-sage uppercase truncate">
                       {work.categoryLabel}
                     </p>
-                    <h3 className="font-serif-kr text-base sm:text-lg font-medium text-wood leading-snug">
+                    <h3 className="font-serif-kr text-sm sm:text-lg font-medium text-wood leading-snug line-clamp-2">
                       {work.title}
                     </h3>
-                    <p className="text-xs text-charcoal/70 line-clamp-2">
+                    <p className="text-[11px] sm:text-xs text-charcoal/70 line-clamp-2">
                       {work.subtitle}
                     </p>
                   </div>
@@ -522,7 +524,7 @@ export default function App() {
             ))}
           </div>
 
-          <div className="mt-10 p-6 sm:p-8 rounded-2xl bg-sand border border-taupe flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="mt-8 sm:mt-10 p-5 sm:p-8 rounded-2xl bg-sand border border-taupe flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-4 text-center sm:text-left">
               <div className="hidden sm:flex w-11 h-11 rounded-full bg-cream border border-taupe items-center justify-center text-wood shrink-0">
                 <Instagram className="w-5 h-5" />
@@ -541,7 +543,7 @@ export default function App() {
               href={STORE_INFO.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto px-6 py-3 rounded-full bg-wood hover:bg-wood-dark text-white text-sm font-medium transition-colors text-center shrink-0 whitespace-nowrap"
+              className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-wood hover:bg-wood-dark text-white text-sm font-medium transition-colors text-center shrink-0 whitespace-nowrap"
             >
               인스타그램 바로가기
             </a>
@@ -551,9 +553,9 @@ export default function App() {
         {/* 5. Verified Visitor Reviews Marquee */}
         <section
           id="reviews"
-          className="py-20 sm:py-24 bg-cream border-t border-taupe/60 overflow-hidden"
+          className="py-14 sm:py-24 bg-cream border-t border-taupe/60 overflow-hidden"
         >
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 mb-10">
+          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 mb-8 sm:mb-10">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div>
                 <p className="text-xs font-semibold text-[#029e47] mb-2">
@@ -563,22 +565,44 @@ export default function App() {
                   플레로드를 다녀가신 분들의 진심
                 </h2>
               </div>
-              <div className="flex items-center gap-3 text-xs sm:text-sm text-charcoal/75 tabular-nums">
-                <span className="text-amber-500 font-bold">★★★★★</span>
-                <span className="text-wood font-semibold">5.0</span>
-                <span aria-hidden="true">·</span>
-                <span>
-                  {isReviewsPaused
-                    ? '일시 정지됨 · 편하게 읽어보세요'
-                    : '마우스를 올리면 잠시 멈춥니다'}
-                </span>
+              <div className="flex flex-wrap items-center justify-between sm:justify-start gap-2.5 sm:gap-3 text-xs sm:text-sm text-charcoal/75 tabular-nums">
+                <div className="flex items-center gap-2">
+                  <span className="text-amber-500 font-bold">★★★★★</span>
+                  <span className="text-wood font-semibold">5.0</span>
+                  <span aria-hidden="true" className="hidden md:inline">
+                    ·
+                  </span>
+                  <span className="hidden md:inline">
+                    {isReviewsPaused
+                      ? '일시 정지됨 · 편하게 읽어보세요'
+                      : '마우스를 올리면 잠시 멈춥니다'}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsReviewsPaused((prev) => !prev)}
+                  aria-pressed={isReviewsPaused}
+                  className="md:hidden inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-full bg-sand border border-taupe text-wood text-xs font-medium whitespace-nowrap"
+                >
+                  {isReviewsPaused ? (
+                    <>
+                      <Play className="w-3.5 h-3.5" />
+                      <span>다시 흐르게</span>
+                    </>
+                  ) : (
+                    <>
+                      <Pause className="w-3.5 h-3.5" />
+                      <span>잠시 멈춤</span>
+                    </>
+                  )}
+                </button>
               </div>
             </div>
           </div>
 
           <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
             <div
-              className="marquee-wrapper relative h-[480px] sm:h-[540px] overflow-hidden"
+              className="marquee-wrapper relative h-[410px] sm:h-[540px] overflow-hidden"
               onMouseEnter={() => setIsReviewsPaused(true)}
               onMouseLeave={() => setIsReviewsPaused(false)}
               onFocus={() => setIsReviewsPaused(true)}
@@ -588,13 +612,13 @@ export default function App() {
                 }
               }}
             >
-              <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-cream to-transparent z-10" />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-cream to-transparent z-10" />
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-12 sm:h-16 bg-gradient-to-b from-cream to-transparent z-10" />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 sm:h-16 bg-gradient-to-t from-cream to-transparent z-10" />
 
               {/* Mobile: Single vertical column scrolling upward */}
               <div className="md:hidden h-full overflow-hidden">
                 <div
-                  className={`animate-marquee-up gap-4 pb-4 ${
+                  className={`animate-marquee-up gap-3.5 pb-3.5 ${
                     isReviewsPaused ? 'is-paused' : ''
                   }`}
                 >
@@ -650,9 +674,9 @@ export default function App() {
         {/* 7. Location & Business Hours */}
         <section
           id="location"
-          className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-[1200px] mx-auto"
+          className="py-14 sm:py-22 lg:py-28 px-4 sm:px-6 lg:px-8 max-w-[1200px] mx-auto"
         >
-          <div className="text-center max-w-2xl mx-auto mb-14">
+          <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
             <p className="text-xs font-semibold tracking-[0.25em] text-sage uppercase">
               Location &amp; Hours
             </p>
@@ -664,16 +688,16 @@ export default function App() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
             {/* Hours Card */}
-            <div className="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border border-taupe flex flex-col justify-between gap-6">
+            <div className="lg:col-span-5 bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 border border-taupe flex flex-col justify-between gap-5 sm:gap-6">
               <div>
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-taupe/70">
-                  <h3 className="font-serif-kr text-xl font-semibold text-wood flex items-center gap-2">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-4 sm:mb-5 border-b border-taupe/70">
+                  <h3 className="font-serif-kr text-lg sm:text-xl font-semibold text-wood flex items-center gap-2">
                     <Clock className="w-5 h-5 text-sage" />
                     <span>영업시간 안내</span>
                   </h3>
-                  <div className="text-right">
+                  <div className="text-left sm:text-right">
                     <p
                       className={`text-xs font-semibold ${
                         liveBusinessStatus.isOpen ? 'text-sage' : 'text-wood'
@@ -732,9 +756,9 @@ export default function App() {
             </div>
 
             {/* Address & Links Card */}
-            <div className="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-taupe flex flex-col justify-between gap-6">
-              <div className="space-y-5">
-                <h3 className="font-serif-kr text-xl font-semibold text-wood flex items-center gap-2">
+            <div className="lg:col-span-7 bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 border border-taupe flex flex-col justify-between gap-5 sm:gap-6">
+              <div className="space-y-4 sm:space-y-5">
+                <h3 className="font-serif-kr text-lg sm:text-xl font-semibold text-wood flex items-center gap-2">
                   <MapPin className="w-5 h-5 text-sage" />
                   <span>매장 위치 &amp; 연락처</span>
                 </h3>
@@ -754,7 +778,7 @@ export default function App() {
                     onClick={() =>
                       copyText(STORE_INFO.address, '매장 주소가 복사되었습니다.')
                     }
-                    className="px-3.5 py-2.5 rounded-xl bg-white hover:bg-sand border border-taupe text-xs font-medium text-wood shrink-0 inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap"
+                    className="w-full sm:w-auto min-h-[42px] px-3.5 py-2.5 rounded-xl bg-white hover:bg-sand border border-taupe text-xs font-medium text-wood shrink-0 inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap"
                   >
                     <Copy className="w-3.5 h-3.5" />
                     <span>주소 복사</span>
@@ -770,7 +794,7 @@ export default function App() {
                       {STORE_INFO.phone}
                     </p>
                   </div>
-                  <div className="flex gap-2">
+                  <div className="grid grid-cols-2 sm:flex gap-2 w-full sm:w-auto">
                     <button
                       type="button"
                       onClick={() =>
@@ -779,14 +803,14 @@ export default function App() {
                           '전화번호가 복사되었습니다.'
                         )
                       }
-                      className="px-3.5 py-2.5 rounded-xl bg-white hover:bg-sand border border-taupe text-xs font-medium text-wood inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
+                      className="min-h-[44px] px-3.5 py-2.5 rounded-xl bg-white hover:bg-sand border border-taupe text-xs font-medium text-wood inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap"
                     >
                       <Copy className="w-3.5 h-3.5" />
                       <span>번호 복사</span>
                     </button>
                     <a
                       href={`tel:${STORE_INFO.phone}`}
-                      className="px-4 py-2.5 rounded-xl bg-wood hover:bg-wood-dark text-white text-xs font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
+                      className="min-h-[44px] px-4 py-2.5 rounded-xl bg-wood hover:bg-wood-dark text-white text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap"
                     >
                       <PhoneCall className="w-3.5 h-3.5" />
                       <span>전화 걸기</span>
@@ -794,7 +818,7 @@ export default function App() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm pt-1">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 text-xs sm:text-sm pt-1">
                   <div className="p-4 rounded-2xl bg-sand/60 border border-taupe/60">
                     <p className="font-semibold text-wood mb-1 flex items-center gap-1.5">
                       <Car className="w-4 h-4 text-sage" />
@@ -818,12 +842,12 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-taupe grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="pt-4 border-t border-taupe grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
                 <a
                   href={STORE_INFO.naverMapUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="py-3.5 px-4 rounded-xl bg-[#03C75A] hover:bg-[#02b350] text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
+                  className="min-h-[46px] py-3 px-4 rounded-xl bg-[#03C75A] hover:bg-[#02b350] text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
                 >
                   <span className="font-extrabold text-base leading-none">
                     N
@@ -834,7 +858,7 @@ export default function App() {
                   href={STORE_INFO.naverBlogUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="py-3.5 px-4 rounded-xl bg-sand hover:bg-taupe text-wood font-semibold text-xs sm:text-sm border border-taupe flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
+                  className="min-h-[46px] py-3 px-4 rounded-xl bg-sand hover:bg-taupe text-wood font-semibold text-xs sm:text-sm border border-taupe flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
                 >
                   <BookOpen className="w-4 h-4" />
                   <span>플레로드 블로그</span>
@@ -843,7 +867,7 @@ export default function App() {
                   href={STORE_INFO.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="py-3.5 px-4 rounded-xl bg-wood hover:bg-wood-dark text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
+                  className="min-h-[46px] py-3 px-4 rounded-xl bg-wood hover:bg-wood-dark text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
                 >
                   <Instagram className="w-4 h-4" />
                   <span>인스타그램</span>
@@ -855,8 +879,8 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-wood-dark text-cream/85 py-14 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-[1200px] mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+      <footer className="bg-wood-dark text-cream/85 py-12 sm:py-14 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1200px] mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-6 sm:gap-8">
           <div className="space-y-1.5">
             <p className="font-display text-2xl font-semibold tracking-[0.2em] text-white">
               {STORE_INFO.brand}
@@ -865,7 +889,7 @@ export default function App() {
               상호명: 플레로드 ({STORE_INFO.brand}) · 세종꽃집 · 보람동꽃집 ·
               프로포즈 · 트렁크프로포즈
             </p>
-            <p className="text-xs text-cream/65">
+            <p className="text-xs text-cream/65 leading-relaxed">
               주소: {STORE_INFO.address} ({STORE_INFO.addressOld}) · 전화:{' '}
               {STORE_INFO.phone}
             </p>
@@ -874,12 +898,12 @@ export default function App() {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
             <a
               href={STORE_INFO.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2 rounded-full border border-cream/25 hover:border-white text-xs text-white transition-colors whitespace-nowrap"
+              className="min-h-[40px] inline-flex items-center px-4 py-2 rounded-full border border-cream/25 hover:border-white text-xs text-white transition-colors whitespace-nowrap"
             >
               Instagram {STORE_INFO.instagramHandle}
             </a>
@@ -887,7 +911,7 @@ export default function App() {
               href={STORE_INFO.naverMapUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2 rounded-full border border-cream/25 hover:border-white text-xs text-white transition-colors whitespace-nowrap"
+              className="min-h-[40px] inline-flex items-center px-4 py-2 rounded-full border border-cream/25 hover:border-white text-xs text-white transition-colors whitespace-nowrap"
             >
               네이버 플레이스
             </a>
@@ -901,10 +925,10 @@ export default function App() {
       </footer>
 
       {/* Mobile Compact Bottom Bar */}
-      <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-cream/95 backdrop-blur-md border-t border-taupe px-4 py-2 flex items-center gap-2 shadow-lg">
+      <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-cream/95 backdrop-blur-md border-t border-taupe px-3 py-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] flex items-center gap-2 shadow-lg">
         <a
           href={`tel:${STORE_INFO.phone}`}
-          className="flex-1 py-2.5 rounded-lg bg-sand border border-taupe text-wood text-xs font-semibold flex items-center justify-center gap-1 whitespace-nowrap"
+          className="flex-1 min-h-[42px] rounded-lg bg-sand border border-taupe text-wood text-xs font-semibold flex items-center justify-center gap-1 whitespace-nowrap"
         >
           <Phone className="w-3.5 h-3.5" />
           <span>전화</span>
@@ -913,14 +937,14 @@ export default function App() {
           href={STORE_INFO.instagramUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex-1 py-2.5 rounded-lg bg-sand border border-taupe text-wood text-xs font-semibold flex items-center justify-center gap-1 whitespace-nowrap"
+          className="flex-1 min-h-[42px] rounded-lg bg-sand border border-taupe text-wood text-xs font-semibold flex items-center justify-center gap-1 whitespace-nowrap"
         >
           <Instagram className="w-3.5 h-3.5" />
           <span>인스타</span>
         </a>
         <a
           href="#reservation"
-          className="flex-[1.4] py-2.5 rounded-lg bg-wood text-white text-xs font-semibold flex items-center justify-center gap-1.5 whitespace-nowrap"
+          className="flex-[1.4] min-h-[42px] rounded-lg bg-wood text-white text-xs font-semibold flex items-center justify-center gap-1.5 whitespace-nowrap"
         >
           <CalendarCheck className="w-3.5 h-3.5" />
           <span>간편 예약</span>
@@ -939,7 +963,7 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-20 md:bottom-8 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-wood-dark text-white text-xs sm:text-sm font-medium shadow-xl flex items-center gap-2 whitespace-nowrap"
+          className="fixed bottom-20 md:bottom-8 left-1/2 -translate-x-1/2 z-50 w-max max-w-[calc(100vw-2rem)] px-4 sm:px-5 py-3 rounded-2xl sm:rounded-full bg-wood-dark text-white text-xs sm:text-sm font-medium shadow-xl flex items-center gap-2 text-center sm:whitespace-nowrap"
         >
           <CheckCircle2 className="w-4 h-4 text-sage-light shrink-0" />
           <span>{toastMessage}</span>

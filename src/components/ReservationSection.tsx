@@ -327,11 +327,11 @@ ${customerLine}• 요청사항: ${noteText}
   return (
     <section
       id="reservation"
-      className="py-20 sm:py-28 bg-sand/75 border-y border-taupe/70"
+      className="py-14 sm:py-22 lg:py-28 bg-sand/75 border-y border-taupe/70"
     >
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header + Mode Switch */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6 mb-8 sm:mb-10">
           <div className="max-w-xl">
             <p className="text-xs font-semibold tracking-[0.2em] text-sage uppercase">
               Online Reservation
@@ -348,14 +348,14 @@ ${customerLine}• 요청사항: ${noteText}
           <div
             role="tablist"
             aria-label="예약 기능 전환"
-            className="inline-flex p-1 rounded-xl bg-cream border border-taupe self-start md:self-auto shrink-0"
+            className="w-full sm:w-auto grid grid-cols-2 sm:inline-flex p-1 rounded-xl bg-cream border border-taupe shrink-0"
           >
             <button
               type="button"
               role="tab"
               aria-selected={activeMode === 'create'}
               onClick={() => setActiveMode('create')}
-              className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
+              className={`min-h-[42px] px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
                 activeMode === 'create'
                   ? 'bg-wood text-white'
                   : 'text-charcoal/75 hover:text-wood'
@@ -368,7 +368,7 @@ ${customerLine}• 요청사항: ${noteText}
               role="tab"
               aria-selected={activeMode === 'lookup'}
               onClick={() => setActiveMode('lookup')}
-              className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 tabular-nums ${
+              className={`min-h-[42px] px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 tabular-nums ${
                 activeMode === 'lookup'
                   ? 'bg-wood text-white'
                   : 'text-charcoal/75 hover:text-wood'
@@ -383,13 +383,13 @@ ${customerLine}• 요청사항: ${noteText}
           <form
             onSubmit={handleSubmitReservation}
             noValidate
-            className="grid grid-cols-1 lg:grid-cols-12 gap-8 bg-cream p-6 sm:p-10 rounded-3xl border border-taupe shadow-sm"
+            className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 bg-cream p-4 sm:p-8 lg:p-10 rounded-2xl sm:rounded-3xl border border-taupe shadow-sm"
           >
             {/* Left Column: Booking Steps */}
             <div className="lg:col-span-7 space-y-8">
               {/* Step 1: Category & Menu Item */}
-              <div className="space-y-4">
-                <div className="flex items-center justify-between gap-2">
+              <div className="space-y-3.5 sm:space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <label className="text-sm font-semibold text-wood">
                     01. 상품 카테고리 및 구성 선택
                   </label>
@@ -410,7 +410,7 @@ ${customerLine}• 요청사항: ${noteText}
                           onSelectCategory(cat);
                           setLatestConfirmed(null);
                         }}
-                        className={`py-2.5 px-3 rounded-xl border text-xs sm:text-sm font-medium transition-colors whitespace-nowrap truncate ${
+                        className={`min-h-[44px] py-2.5 px-2.5 sm:px-3 rounded-xl border text-xs sm:text-sm font-medium transition-colors whitespace-nowrap truncate ${
                           active
                             ? 'border-wood bg-wood text-white'
                             : 'border-taupe bg-white text-charcoal hover:border-wood/60'
@@ -434,7 +434,7 @@ ${customerLine}• 요청사항: ${noteText}
                           onSelectItem(item);
                           setLatestConfirmed(null);
                         }}
-                        className={`p-4 rounded-xl border text-left transition-all flex flex-col justify-between gap-2 ${
+                        className={`min-h-[60px] p-3.5 sm:p-4 rounded-xl border text-left transition-all flex flex-col justify-between gap-2 ${
                           isSelected
                             ? 'border-wood bg-wood text-white shadow-sm'
                             : 'border-taupe bg-white hover:border-wood/50 text-charcoal'
@@ -478,7 +478,7 @@ ${customerLine}• 요청사항: ${noteText}
 
               {/* Step 2: Pickup Date & Time Slots */}
               <div className="space-y-4 pt-6 border-t border-taupe/70">
-                <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-2">
                   <label
                     htmlFor="pickup-date"
                     className="text-sm font-semibold text-wood"
@@ -490,7 +490,7 @@ ${customerLine}• 요청사항: ${noteText}
                   </span>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                   <div>
                     <input
                       id="pickup-date"
@@ -502,7 +502,7 @@ ${customerLine}• 요청사항: ${noteText}
                         setFormErrors((prev) => ({ ...prev, date: undefined }));
                         setLatestConfirmed(null);
                       }}
-                      className="w-full px-4 py-3 rounded-xl border border-taupe bg-white text-sm text-charcoal tabular-nums focus:outline-none focus:border-wood"
+                      className="w-full min-h-[46px] px-4 py-2.5 rounded-xl border border-taupe bg-white text-base sm:text-sm text-charcoal tabular-nums focus:outline-none focus:border-wood"
                     />
                     {formErrors.date && (
                       <p className="text-xs text-red-700 mt-1.5">
@@ -514,7 +514,7 @@ ${customerLine}• 요청사항: ${noteText}
                   {/* Unmanned Pickup Toggle */}
                   <label
                     htmlFor="unmanned-pickup"
-                    className={`px-4 py-2.5 rounded-xl border cursor-pointer flex items-center gap-3 transition-colors ${
+                    className={`min-h-[46px] px-4 py-2.5 rounded-xl border cursor-pointer flex items-center gap-3 transition-colors ${
                       unmannedPickup
                         ? 'bg-sage-light border-sage text-wood'
                         : 'bg-white border-taupe text-charcoal hover:border-wood/50'
@@ -551,7 +551,7 @@ ${customerLine}• 요청사항: ${noteText}
                         : `${selectedDaySchedule.name} 매장 픽업 가능 시간`}
                     </span>
                   </div>
-                  <div className="grid grid-cols-4 sm:grid-cols-6 gap-2">
+                  <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
                     {availableTimeSlots.map((slot) => {
                       const active = slot === pickupTime;
                       return (
@@ -562,7 +562,7 @@ ${customerLine}• 요청사항: ${noteText}
                             setPickupTime(slot);
                             setLatestConfirmed(null);
                           }}
-                          className={`py-2.5 px-2 rounded-lg border text-xs sm:text-sm font-medium tabular-nums transition-colors ${
+                          className={`min-h-[42px] py-2 px-2 rounded-lg border text-xs sm:text-sm font-medium tabular-nums transition-colors ${
                             active
                               ? 'border-wood bg-wood text-white'
                               : 'border-taupe bg-white text-charcoal hover:border-wood/60'
@@ -592,7 +592,7 @@ ${customerLine}• 요청사항: ${noteText}
                           setColorToneId(palette.id);
                           setLatestConfirmed(null);
                         }}
-                        className={`p-3 rounded-xl border text-left transition-all flex items-center gap-3 ${
+                        className={`min-h-[54px] p-3 rounded-xl border text-left transition-all flex items-center gap-3 ${
                           active
                             ? 'border-wood bg-sand/90'
                             : 'border-taupe bg-white hover:border-wood/50'
@@ -626,7 +626,7 @@ ${customerLine}• 요청사항: ${noteText}
                 <label className="block text-sm font-semibold text-wood">
                   04. 예약자 정보 및 요청사항
                 </label>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
                   <div>
                     <label
                       htmlFor="customer-name"
@@ -644,7 +644,7 @@ ${customerLine}• 요청사항: ${noteText}
                         setFormErrors((prev) => ({ ...prev, name: undefined }));
                         setLatestConfirmed(null);
                       }}
-                      className="w-full px-4 py-3 rounded-xl border border-taupe bg-white text-sm text-charcoal focus:outline-none focus:border-wood"
+                      className="w-full min-h-[46px] px-4 py-2.5 rounded-xl border border-taupe bg-white text-base sm:text-sm text-charcoal focus:outline-none focus:border-wood"
                     />
                     {formErrors.name && (
                       <p className="text-xs text-red-700 mt-1">
@@ -671,7 +671,7 @@ ${customerLine}• 요청사항: ${noteText}
                         setFormErrors((prev) => ({ ...prev, phone: undefined }));
                         setLatestConfirmed(null);
                       }}
-                      className="w-full px-4 py-3 rounded-xl border border-taupe bg-white text-sm text-charcoal tabular-nums focus:outline-none focus:border-wood"
+                      className="w-full min-h-[46px] px-4 py-2.5 rounded-xl border border-taupe bg-white text-base sm:text-sm text-charcoal tabular-nums focus:outline-none focus:border-wood"
                     />
                     {formErrors.phone && (
                       <p className="text-xs text-red-700 mt-1">
@@ -697,14 +697,14 @@ ${customerLine}• 요청사항: ${noteText}
                       setExtraNote(e.target.value);
                       setLatestConfirmed(null);
                     }}
-                    className="w-full px-4 py-3 rounded-xl border border-taupe bg-white text-sm text-charcoal focus:outline-none focus:border-wood"
+                    className="w-full min-h-[46px] px-4 py-2.5 rounded-xl border border-taupe bg-white text-base sm:text-sm text-charcoal focus:outline-none focus:border-wood"
                   />
                 </div>
               </div>
             </div>
 
             {/* Right Column: Live Summary, Booking Submit & Inquiry Messenger */}
-            <div className="lg:col-span-5 flex flex-col justify-between bg-sand rounded-2xl p-6 border border-taupe">
+            <div className="lg:col-span-5 flex flex-col justify-between bg-sand rounded-2xl p-4 sm:p-6 border border-taupe">
               <div className="space-y-5">
                 {latestConfirmed ? (
                   <div className="p-5 rounded-2xl bg-sage-light border border-sage/35 space-y-3">
@@ -779,18 +779,18 @@ ${customerLine}• 요청사항: ${noteText}
                   </div>
                   <textarea
                     readOnly
-                    rows={10}
+                    rows={8}
                     value={generatedInquiryText}
                     aria-label="자동 생성된 예약 문의서"
-                    className="w-full p-4 rounded-xl bg-white border border-taupe text-xs sm:text-sm text-charcoal leading-relaxed focus:outline-none resize-none font-sans"
+                    className="w-full p-3.5 sm:p-4 rounded-xl bg-white border border-taupe text-sm text-charcoal leading-relaxed focus:outline-none resize-none font-sans"
                   />
                 </div>
               </div>
 
-              <div className="space-y-3 mt-6">
+              <div className="space-y-3 mt-5 sm:mt-6">
                 <button
                   type="submit"
-                  className="w-full py-4 px-5 rounded-xl bg-wood hover:bg-wood-dark text-white font-medium text-sm sm:text-base transition-colors shadow-sm flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wood focus-visible:ring-offset-2"
+                  className="w-full min-h-[50px] py-3.5 px-5 rounded-xl bg-wood hover:bg-wood-dark text-white font-medium text-sm sm:text-base transition-colors shadow-sm flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wood focus-visible:ring-offset-2"
                 >
                   <CalendarCheck className="w-4 h-4" />
                   <span>
@@ -806,7 +806,7 @@ ${customerLine}• 요청사항: ${noteText}
                       '예약 문의서가 복사되었습니다. 상담 채널에 붙여넣기 해주세요.'
                     )
                   }
-                  className="w-full py-3 px-4 rounded-xl bg-white hover:bg-cream border border-taupe text-wood font-medium text-xs sm:text-sm transition-colors flex items-center justify-center gap-2"
+                  className="w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-white hover:bg-cream border border-taupe text-wood font-medium text-xs sm:text-sm transition-colors flex items-center justify-center gap-2"
                 >
                   <Copy className="w-4 h-4" />
                   <span>문의서만 복사해서 바로 상담하기</span>
@@ -823,7 +823,7 @@ ${customerLine}• 요청사항: ${noteText}
                         '문의서가 복사되었습니다. 카카오톡에 붙여넣기 해주세요.'
                       )
                     }
-                    className="py-2.5 px-2 rounded-xl bg-[#FEE500] hover:bg-[#FADA0A] text-[#191919] font-medium text-xs flex items-center justify-center gap-1 transition-colors whitespace-nowrap"
+                    className="min-h-[44px] py-2.5 px-2 rounded-xl bg-[#FEE500] hover:bg-[#FADA0A] text-[#191919] font-medium text-xs flex items-center justify-center gap-1 transition-colors whitespace-nowrap"
                   >
                     <span>카카오톡</span>
                   </a>
@@ -837,7 +837,7 @@ ${customerLine}• 요청사항: ${noteText}
                         '문의서가 복사되었습니다. 네이버 톡톡에 붙여넣기 해주세요.'
                       )
                     }
-                    className="py-2.5 px-2 rounded-xl bg-[#03C75A] hover:bg-[#02b350] text-white font-medium text-xs flex items-center justify-center gap-1 transition-colors whitespace-nowrap"
+                    className="min-h-[44px] py-2.5 px-2 rounded-xl bg-[#03C75A] hover:bg-[#02b350] text-white font-medium text-xs flex items-center justify-center gap-1 transition-colors whitespace-nowrap"
                   >
                     <span>네이버 톡톡</span>
                   </a>
@@ -851,7 +851,7 @@ ${customerLine}• 요청사항: ${noteText}
                         '문의서가 복사되었습니다. 인스타그램 DM으로 보내주세요.'
                       )
                     }
-                    className="py-2.5 px-2 rounded-xl bg-white hover:bg-cream border border-taupe text-wood font-medium text-xs flex items-center justify-center gap-1 transition-colors whitespace-nowrap"
+                    className="min-h-[44px] py-2.5 px-2 rounded-xl bg-white hover:bg-cream border border-taupe text-wood font-medium text-xs flex items-center justify-center gap-1 transition-colors whitespace-nowrap"
                   >
                     <span>인스타 DM</span>
                   </a>
@@ -863,7 +863,7 @@ ${customerLine}• 요청사항: ${noteText}
                         '문의서가 복사되었습니다. 문자 창에 붙여넣기 해주세요.'
                       )
                     }
-                    className="py-2.5 px-2 rounded-xl bg-white hover:bg-cream border border-taupe text-wood font-medium text-xs flex items-center justify-center gap-1 transition-colors whitespace-nowrap"
+                    className="min-h-[44px] py-2.5 px-2 rounded-xl bg-white hover:bg-cream border border-taupe text-wood font-medium text-xs flex items-center justify-center gap-1 transition-colors whitespace-nowrap"
                   >
                     <MessageSquare className="w-3.5 h-3.5" />
                     <span>문자</span>
@@ -874,8 +874,8 @@ ${customerLine}• 요청사항: ${noteText}
           </form>
         ) : (
           /* Lookup / My Reservations Mode */
-          <div className="bg-cream p-6 sm:p-10 rounded-3xl border border-taupe shadow-sm space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-taupe">
+          <div className="bg-cream p-4 sm:p-8 lg:p-10 rounded-2xl sm:rounded-3xl border border-taupe shadow-sm space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 sm:pb-6 border-b border-taupe">
               <div>
                 <h3 className="font-serif-kr text-xl font-semibold text-wood">
                   접수된 내 예약 내역
@@ -892,7 +892,7 @@ ${customerLine}• 요청사항: ${noteText}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="예약번호, 성함, 상품명 검색"
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-taupe bg-white text-sm text-charcoal focus:outline-none focus:border-wood"
+                  className="w-full min-h-[44px] pl-10 pr-4 py-2 rounded-xl border border-taupe bg-white text-base sm:text-sm text-charcoal focus:outline-none focus:border-wood"
                 />
               </div>
             </div>
@@ -929,14 +929,14 @@ ${customerLine}• 요청사항: ${noteText}
                   return (
                     <article
                       key={record.id}
-                      className={`p-6 rounded-2xl border transition-colors flex flex-col justify-between gap-4 ${
+                      className={`p-4 sm:p-6 rounded-2xl border transition-colors flex flex-col justify-between gap-4 ${
                         isCancelled
                           ? 'bg-sand/50 border-taupe/70 opacity-80'
                           : 'bg-white border-taupe'
                       }`}
                     >
                       <div className="space-y-3">
-                        <div className="flex items-center justify-between gap-2 text-xs">
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                           <span className="font-medium text-charcoal/65 tabular-nums">
                             {record.id} · {record.createdAt} 접수
                           </span>
@@ -950,7 +950,7 @@ ${customerLine}• 요청사항: ${noteText}
                         </div>
 
                         <div className="flex items-baseline justify-between gap-2">
-                          <h4 className="font-serif-kr text-lg font-semibold text-wood">
+                          <h4 className="font-serif-kr text-base sm:text-lg font-semibold text-wood">
                             {record.itemName}
                           </h4>
                           <span className="text-sm font-semibold text-wood tabular-nums whitespace-nowrap">
@@ -974,24 +974,24 @@ ${customerLine}• 요청사항: ${noteText}
                         </div>
 
                         {isEditing && (
-                          <div className="p-3 rounded-xl bg-sand flex items-center gap-2">
+                          <div className="p-3 rounded-xl bg-sand flex flex-wrap items-center gap-2">
                             <input
                               type="time"
                               value={editTime}
                               onChange={(e) => setEditTime(e.target.value)}
-                              className="px-3 py-1.5 rounded-lg border border-taupe bg-white text-sm tabular-nums"
+                              className="min-h-[40px] px-3 py-1.5 rounded-lg border border-taupe bg-white text-base sm:text-sm tabular-nums"
                             />
                             <button
                               type="button"
                               onClick={() => handleSaveTimeEdit(record.id)}
-                              className="px-3 py-1.5 rounded-lg bg-wood text-white text-xs font-medium"
+                              className="min-h-[40px] px-3.5 py-1.5 rounded-lg bg-wood text-white text-xs font-medium"
                             >
                               저장
                             </button>
                             <button
                               type="button"
                               onClick={() => setEditingId(null)}
-                              className="px-3 py-1.5 rounded-lg bg-white border border-taupe text-xs text-charcoal"
+                              className="min-h-[40px] px-3.5 py-1.5 rounded-lg bg-white border border-taupe text-xs text-charcoal"
                             >
                               닫기
                             </button>
@@ -1008,7 +1008,7 @@ ${customerLine}• 요청사항: ${noteText}
                               '예약 내역이 복사되었습니다.'
                             )
                           }
-                          className="px-3 py-2 rounded-lg bg-sand hover:bg-taupe text-wood text-xs font-medium inline-flex items-center gap-1.5 transition-colors"
+                          className="min-h-[40px] px-3 py-2 rounded-lg bg-sand hover:bg-taupe text-wood text-xs font-medium inline-flex items-center gap-1.5 transition-colors"
                         >
                           <Copy className="w-3.5 h-3.5" />
                           <span>문의서 복사</span>
@@ -1023,7 +1023,7 @@ ${customerLine}• 요청사항: ${noteText}
                                   setEditingId(record.id);
                                   setEditTime(record.pickupTime);
                                 }}
-                                className="px-3 py-2 rounded-lg border border-taupe hover:border-wood text-xs font-medium text-charcoal transition-colors"
+                                className="min-h-[40px] px-3 py-2 rounded-lg border border-taupe hover:border-wood text-xs font-medium text-charcoal transition-colors"
                               >
                                 시간 변경
                               </button>
@@ -1034,7 +1034,7 @@ ${customerLine}• 요청사항: ${noteText}
                                   onClick={() =>
                                     handleCancelReservation(record.id)
                                   }
-                                  className="px-3 py-2 rounded-lg bg-red-700 text-white text-xs font-medium"
+                                  className="min-h-[40px] px-3 py-2 rounded-lg bg-red-700 text-white text-xs font-medium"
                                 >
                                   취소 확정
                                 </button>
@@ -1042,7 +1042,7 @@ ${customerLine}• 요청사항: ${noteText}
                                 <button
                                   type="button"
                                   onClick={() => setConfirmCancelId(record.id)}
-                                  className="px-3 py-2 rounded-lg border border-taupe hover:border-red-700 text-xs font-medium text-charcoal/75 hover:text-red-700 transition-colors"
+                                  className="min-h-[40px] px-3 py-2 rounded-lg border border-taupe hover:border-red-700 text-xs font-medium text-charcoal/75 hover:text-red-700 transition-colors"
                                 >
                                   예약 취소
                                 </button>
@@ -1055,7 +1055,7 @@ ${customerLine}• 요청사항: ${noteText}
                               type="button"
                               onClick={() => handleDeleteRecord(record.id)}
                               aria-label="취소된 예약 내역 삭제"
-                              className="p-2 rounded-lg border border-taupe text-charcoal/60 hover:text-red-700 hover:border-red-700 transition-colors"
+                              className="min-h-[40px] min-w-[40px] p-2 rounded-lg border border-taupe text-charcoal/60 hover:text-red-700 hover:border-red-700 transition-colors flex items-center justify-center"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                             </button>

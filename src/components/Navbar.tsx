@@ -40,11 +40,11 @@ export function Navbar({ liveStatus }: NavbarProps) {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-cream/95 backdrop-blur-md border-b border-taupe/75">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-[72px] flex items-center justify-between gap-4 lg:gap-8">
+      <div className="max-w-[1200px] mx-auto px-3.5 sm:px-6 lg:px-8 h-14 md:h-[72px] flex items-center justify-between gap-2 sm:gap-4 lg:gap-8">
         {/* Brand Wordmark */}
         <a
           href="#"
-          className="font-display text-2xl sm:text-[26px] font-semibold tracking-[0.22em] text-wood hover:text-wood-dark transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wood rounded"
+          className="font-display text-xl sm:text-[26px] font-semibold tracking-[0.16em] sm:tracking-[0.22em] text-wood hover:text-wood-dark transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wood rounded py-1"
         >
           FLEUROAD
         </a>
@@ -66,22 +66,28 @@ export function Navbar({ liveStatus }: NavbarProps) {
         </nav>
 
         {/* Right Actions: Live Business Hours + Flower Reservation CTA */}
-        <div className="flex items-center gap-2.5 shrink-0">
-          {/* Live Business Hours Widget right next to 꽃 예약하기 */}
-          <div ref={hoursRef} className="relative hidden sm:block">
+        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          {/* Live Business Hours Widget right next to 꽃 예약하기 (visible on mobile & desktop) */}
+          <div ref={hoursRef} className="relative">
             <button
               type="button"
               aria-expanded={hoursOpen}
               aria-haspopup="dialog"
-              onClick={() => setHoursOpen((prev) => !prev)}
-              className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-full border text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wood ${
+              onClick={() => {
+                setHoursOpen((prev) => !prev);
+                setMobileOpen(false);
+              }}
+              className={`inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 min-h-[38px] sm:min-h-[40px] rounded-full border text-[11px] sm:text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wood ${
                 liveStatus.isOpen
                   ? 'bg-sage-light border-sage/50 text-wood hover:bg-sage-light/80'
                   : 'bg-sand border-wood/30 text-wood hover:bg-taupe/60'
               }`}
             >
               <Clock className="w-3.5 h-3.5 text-sage shrink-0" />
-              <span>{liveStatus.compactLabel}</span>
+              <span className="sm:hidden">
+                {liveStatus.isOpen ? '영업중' : '영업종료'}
+              </span>
+              <span className="hidden sm:inline">{liveStatus.compactLabel}</span>
               <span
                 aria-hidden="true"
                 className="hidden lg:inline text-wood/40"
@@ -102,7 +108,7 @@ export function Navbar({ liveStatus }: NavbarProps) {
               <div
                 role="dialog"
                 aria-label="실시간 영업시간 안내"
-                className="absolute right-0 mt-2.5 w-80 rounded-2xl bg-cream border border-taupe shadow-xl p-5 space-y-4 z-50"
+                className="fixed left-3 right-3 top-16 sm:absolute sm:left-auto sm:right-0 sm:top-auto sm:mt-2.5 sm:w-80 max-h-[calc(100dvh-5rem)] overflow-y-auto rounded-2xl bg-cream border border-taupe shadow-xl p-4 sm:p-5 space-y-3.5 sm:space-y-4 z-50"
               >
                 <div className="flex items-start justify-between gap-2 pb-3 border-b border-taupe/70">
                   <div>
@@ -116,7 +122,7 @@ export function Navbar({ liveStatus }: NavbarProps) {
                       {liveStatus.statusDetail}
                     </p>
                   </div>
-                  <div className="text-right">
+                  <div className="text-right shrink-0">
                     <p className="text-[11px] text-charcoal/55">현재 시각</p>
                     <p className="text-sm font-semibold text-wood tabular-nums">
                       {liveStatus.formattedTime}
@@ -158,14 +164,14 @@ export function Navbar({ liveStatus }: NavbarProps) {
                   <a
                     href="#reservation"
                     onClick={() => setHoursOpen(false)}
-                    className="flex-1 py-2.5 rounded-xl bg-wood hover:bg-wood-dark text-white text-xs font-medium text-center transition-colors"
+                    className="flex-1 min-h-[40px] flex items-center justify-center rounded-xl bg-wood hover:bg-wood-dark text-white text-xs font-medium text-center transition-colors"
                   >
                     꽃 예약하기
                   </a>
                   <a
                     href="#location"
                     onClick={() => setHoursOpen(false)}
-                    className="flex-1 py-2.5 rounded-xl bg-white hover:bg-sand border border-taupe text-wood text-xs font-medium text-center inline-flex items-center justify-center gap-1 transition-colors"
+                    className="flex-1 min-h-[40px] rounded-xl bg-white hover:bg-sand border border-taupe text-wood text-xs font-medium text-center inline-flex items-center justify-center gap-1 transition-colors"
                   >
                     <MapPin className="w-3.5 h-3.5" />
                     <span>오시는 길</span>
@@ -186,7 +192,10 @@ export function Navbar({ liveStatus }: NavbarProps) {
             type="button"
             aria-label={mobileOpen ? '메뉴 닫기' : '메뉴 열기'}
             aria-expanded={mobileOpen}
-            onClick={() => setMobileOpen((prev) => !prev)}
+            onClick={() => {
+              setMobileOpen((prev) => !prev);
+              setHoursOpen(false);
+            }}
             className="md:hidden w-11 h-11 flex items-center justify-center rounded-xl text-wood hover:bg-sand transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wood"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -198,10 +207,10 @@ export function Navbar({ liveStatus }: NavbarProps) {
       {mobileOpen && (
         <nav
           aria-label="모바일 메뉴"
-          className="md:hidden bg-cream border-b border-taupe px-6 py-4 space-y-2 shadow-sm"
+          className="md:hidden bg-cream border-b border-taupe px-4 sm:px-6 py-4 space-y-1.5 shadow-lg max-h-[calc(100dvh-3.5rem)] overflow-y-auto"
         >
           <div
-            className={`p-3 rounded-xl border text-xs space-y-1 ${
+            className={`p-3 rounded-xl border text-xs space-y-1 mb-2 ${
               liveStatus.isOpen
                 ? 'bg-sage-light border-sage/40 text-wood'
                 : 'bg-sand border-taupe text-wood'
@@ -225,7 +234,7 @@ export function Navbar({ liveStatus }: NavbarProps) {
               key={link.href}
               href={link.href}
               onClick={() => setMobileOpen(false)}
-              className="block py-3 text-base font-medium text-charcoal hover:text-wood border-b border-taupe/40 last:border-b-0"
+              className="flex items-center min-h-[44px] px-1 text-base font-medium text-charcoal hover:text-wood border-b border-taupe/40 last:border-b-0"
             >
               {link.label}
             </a>
@@ -234,7 +243,7 @@ export function Navbar({ liveStatus }: NavbarProps) {
             <a
               href="#reservation"
               onClick={() => setMobileOpen(false)}
-              className="block w-full py-3 rounded-xl bg-wood text-white text-center text-sm font-medium"
+              className="flex items-center justify-center w-full min-h-[46px] rounded-xl bg-wood text-white text-center text-sm font-medium"
             >
               꽃 예약하기
             </a>
