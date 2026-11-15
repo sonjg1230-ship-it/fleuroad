@@ -12,7 +12,7 @@ export interface LiveBusinessStatus {
   compactLabel: string;
 }
 
-function getKoreaTimeParts(date: Date): {
+export function getKoreaTimeParts(date: Date): {
   dayIndex: number;
   hours: number;
   minutes: number;
@@ -52,6 +52,60 @@ function getKoreaTimeParts(date: Date): {
       minutes: date.getMinutes(),
       seconds: date.getSeconds(),
     };
+  }
+}
+
+export function getKoreaNowMinutes(date = new Date()): number {
+  const { hours, minutes } = getKoreaTimeParts(date);
+  return hours * 60 + minutes;
+}
+
+export function getKoreaDateIso(offsetDays = 0): string {
+  const target = new Date(Date.now() + offsetDays * 24 * 60 * 60 * 1000);
+  try {
+    const formatter = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Seoul',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    });
+    const parts = formatter.formatToParts(target);
+    const get = (type: string) =>
+      parts.find((p) => p.type === type)?.value || '';
+    const y = get('year');
+    const m = get('month');
+    const d = get('day');
+    if (y && m && d) {
+      return `${y}-${m}-${d}`;
+    }
+  } catch {
+    // Fallback to fixed UTC+9 calculation (Korea does not observe DST)
+  }
+  const kst = new Date(target.getTime() + 9 * 60 * 60 * 1000);
+  const y = kst.getUTCFullYear();
+  const m = String(kst.getUTCMonth() + 1).padStart(2, '0');
+  const d = String(kst.getUTCDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+export function getKoreaWeekdayFromIso(isoDate: string): number {
+  const [y, m, d] = isoDate.split('-').map(Number);
+  if (!y || !m || !d) {
+    return getKoreaTimeParts(new Date()).dayIndex;
+  }
+  return new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+}
+
+export function formatKoreaDisplayDate(date = new Date()): string {
+  try {
+    return new Intl.DateTimeFormat('ko-KR', {
+      timeZone: 'Asia/Seoul',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).format(date);
+  } catch {
+    return getKoreaDateIso(0).replace(/-/g, '. ') + '.';
   }
 }
 

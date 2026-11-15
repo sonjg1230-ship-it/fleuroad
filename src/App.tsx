@@ -68,6 +68,36 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    const canonicalUrl = window.location.origin + window.location.pathname;
+    const ogImageUrl = new URL(HERO_IMAGE, window.location.origin).href;
+
+    const setLinkTag = (rel: string, href: string) => {
+      let el = document.querySelector<HTMLLinkElement>(`link[rel="${rel}"]`);
+      if (!el) {
+        el = document.createElement('link');
+        el.rel = rel;
+        document.head.appendChild(el);
+      }
+      el.href = href;
+    };
+
+    const setMetaTag = (attr: 'property' | 'name', key: string, content: string) => {
+      let el = document.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
+      if (!el) {
+        el = document.createElement('meta');
+        el.setAttribute(attr, key);
+        document.head.appendChild(el);
+      }
+      el.content = content;
+    };
+
+    setLinkTag('canonical', canonicalUrl);
+    setMetaTag('property', 'og:url', canonicalUrl);
+    setMetaTag('property', 'og:image', ogImageUrl);
+    setMetaTag('name', 'twitter:image', ogImageUrl);
+  }, []);
+
+  useEffect(() => {
     if (!toastMessage) return;
     const timer = window.setTimeout(() => setToastMessage(null), 3000);
     return () => window.clearTimeout(timer);
@@ -197,7 +227,7 @@ export default function App() {
 
           <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center text-white mt-2 sm:mt-4 w-full">
             <p className="text-[11px] sm:text-sm font-medium tracking-[0.12em] sm:tracking-[0.18em] text-white/90 mb-4 sm:mb-5">
-              세종시 보람동 감성 플라워 스튜디오 · 24시 무인픽업 가능
+              세종시 보람동 꽃집 · 24시 무인픽업 플라워 아틀리에
             </p>
 
             <h1
@@ -215,10 +245,10 @@ export default function App() {
             </h1>
 
             <p className="text-sm sm:text-lg text-white/90 max-w-2xl mx-auto font-light leading-relaxed mb-7 sm:mb-10">
-              특별한 날의 설렘을 담는 맞춤 꽃다발과 꽃바구니부터
-              <br className="hidden sm:inline" />{' '}
-              잊지 못할 순간을 위한 <strong>프로포즈 · 트렁크 프로포즈</strong>
-              까지 정성을 다해 디자인합니다.
+              세종시 꽃집 플레로드는 특별한 날의 설렘을 담는 맞춤 꽃다발과
+              꽃바구니부터
+              <br className="hidden sm:inline" /> 잊지 못할 고백을 위한{' '}
+              <strong>세종 트렁크 프로포즈</strong>까지 정성을 다해 디자인합니다.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-3.5 max-w-sm sm:max-w-none mx-auto">
@@ -265,7 +295,7 @@ export default function App() {
               <div className="h-full min-h-[280px] sm:min-h-[380px] aspect-[4/5] sm:aspect-[3/4] lg:aspect-auto rounded-2xl sm:rounded-3xl overflow-hidden bg-sand border border-taupe/70">
                 <FloralImage
                   src={ABOUT_IMAGE}
-                  alt="플레로드 아틀리에의 피치와 아이보리 정원 장미 화병 연출"
+                  alt="보람동 꽃집 플레로드 아틀리에의 피치와 아이보리 정원 장미 화병 연출"
                   fallbackTitle="FLEUROAD"
                   className="w-full h-full object-cover"
                 />
@@ -286,16 +316,16 @@ export default function App() {
 
               <div className="space-y-4 text-charcoal/80 text-sm sm:text-base leading-relaxed">
                 <p>
-                  세종시 보람동에 자리한 <strong>플레로드(FLEUROAD)</strong>는
-                  계절마다 가장 신선하고 아름다운 생화를 엄선하여, 받는 분의
-                  취향과 공간의 분위기에 어울리는 감각적인 플라워 디자인을
-                  선보입니다.
+                  세종시 보람동 대방디엠시티에 자리한{' '}
+                  <strong>보람동 꽃집 플레로드(FLEUROAD)</strong>는 계절마다
+                  가장 신선하고 아름다운 생화를 엄선하여, 받는 분의 취향과
+                  공간의 분위기에 어울리는 감각적인 플라워 디자인을 선보입니다.
                 </p>
                 <p>
                   단순한 꽃 선물을 넘어 한 사람의 인생에서 가장 빛나는 고백의
                   순간을 함께하는{' '}
-                  <strong>프로포즈 꽃다발 및 트렁크 프로포즈 연출</strong>까지
-                  세심한 상담을 통해 1:1 맞춤형으로 제작해 드립니다.
+                  <strong>프로포즈 꽃다발 및 세종 트렁크 프로포즈 연출</strong>
+                  까지 세심한 상담을 통해 1:1 맞춤형으로 제작해 드립니다.
                 </p>
               </div>
 
@@ -310,7 +340,7 @@ export default function App() {
                 </div>
                 <div>
                   <p className="text-xs font-semibold text-sage mb-1">
-                    02. 프로포즈 스페셜
+                    02. 세종 트렁크 프로포즈
                   </p>
                   <p className="text-sm text-wood font-medium leading-relaxed">
                     대형 부케부터 차량 트렁크 프로포즈 맞춤 데코
@@ -343,11 +373,10 @@ export default function App() {
                 상품 및 가격 안내
               </h2>
               <p className="text-sm sm:text-base text-charcoal/75">
-                원하시는 상품을 클릭하시면 아래 예약 신청란에 자동으로
-                선택됩니다.
-                <br className="hidden sm:inline" />{' '}
-                계절 생화 사입 상황에 따라 가장 아름다운 꽃으로 맞춤 디자인해
-                드립니다.
+                세종시 꽃집 플레로드의 맞춤 구성을 클릭하시면 아래 예약
+                신청란에 자동으로 선택됩니다.
+                <br className="hidden sm:inline" /> 계절 생화 사입 상황에 따라
+                가장 아름다운 꽃으로 디자인해 드립니다.
               </p>
             </div>
 
@@ -766,11 +795,11 @@ export default function App() {
                 <div className="p-4 rounded-2xl bg-cream border border-taupe/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
                     <p className="text-xs font-semibold text-sage">도로명 주소</p>
-                    <p className="text-sm sm:text-base font-medium text-charcoal mt-0.5">
+                    <address className="not-italic text-sm sm:text-base font-medium text-charcoal mt-0.5">
                       {STORE_INFO.address}
-                    </p>
+                    </address>
                     <p className="text-xs text-charcoal/60 mt-0.5">
-                      지번: {STORE_INFO.addressOld}
+                      지번: {STORE_INFO.addressOld} (보람동 꽃집 · 대방디엠시티 1층)
                     </p>
                   </div>
                   <button
@@ -875,6 +904,55 @@ export default function App() {
               </div>
             </div>
           </div>
+
+          {/* Crawl-friendly & Helpful Store FAQ matching Schema.org FAQPage */}
+          <div className="mt-8 sm:mt-10 bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 border border-taupe">
+            <h3 className="font-serif-kr text-lg sm:text-xl font-semibold text-wood mb-4">
+              자주 묻는 질문 · 플레로드 이용 안내
+            </h3>
+            <div className="divide-y divide-taupe/70 text-xs sm:text-sm">
+              <details className="py-3.5 group" open>
+                <summary className="cursor-pointer font-semibold text-wood list-none flex items-center justify-between gap-2">
+                  <span>
+                    Q. 세종시 보람동 플레로드에서 영업시간 외 24시 무인픽업이
+                    가능한가요?
+                  </span>
+                  <span className="text-sage text-xs shrink-0">+</span>
+                </summary>
+                <p className="text-charcoal/75 mt-2 leading-relaxed">
+                  네, 가능합니다. 온라인 예약 시 &lsquo;영업시간 외 무인픽업
+                  희망&rsquo;을 선택하시면 이른 아침(07:30~)이나 늦은
+                  밤(~23:30)에도 안내받으신 픽업함 비밀번호로 편리하게 꽃을
+                  수령하실 수 있습니다.
+                </p>
+              </details>
+              <details className="py-3.5 group">
+                <summary className="cursor-pointer font-semibold text-wood list-none flex items-center justify-between gap-2">
+                  <span>
+                    Q. 세종 트렁크 프로포즈는 며칠 전에 예약하는 것이 좋나요?
+                  </span>
+                  <span className="text-sage text-xs shrink-0">+</span>
+                </summary>
+                <p className="text-charcoal/75 mt-2 leading-relaxed">
+                  세종 트렁크 프로포즈 및 특정 색감·꽃 지정 주문은 신선한 생화
+                  사입과 차량 맞춤 데코 준비를 위해 최소 2~3일 전 사전 예약을
+                  권장드립니다. 차종과 원하시는 무드를 남겨주시면 1:1 상담으로
+                  맞춤 견적을 안내해 드립니다.
+                </p>
+              </details>
+              <details className="py-3.5 group">
+                <summary className="cursor-pointer font-semibold text-wood list-none flex items-center justify-between gap-2">
+                  <span>Q. 보람동 플레로드 매장 방문 시 주차가 편한가요?</span>
+                  <span className="text-sage text-xs shrink-0">+</span>
+                </summary>
+                <p className="text-charcoal/75 mt-2 leading-relaxed">
+                  네, 세종시청과 보람동 행정복지센터 인근 대방디엠시티 상가 C동
+                  1층 128호에 위치해 있으며 상가 전용 주차장을 편리하게 이용하실
+                  수 있습니다.
+                </p>
+              </details>
+            </div>
+          </div>
         </section>
       </main>
 
@@ -886,13 +964,13 @@ export default function App() {
               {STORE_INFO.brand}
             </p>
             <p className="text-xs text-cream/65">
-              상호명: 플레로드 ({STORE_INFO.brand}) · 세종꽃집 · 보람동꽃집 ·
-              프로포즈 · 트렁크프로포즈
+              상호명: 플레로드 ({STORE_INFO.brand}) · 세종시 꽃집 · 보람동 꽃집 ·
+              세종 트렁크 프로포즈 · 맞춤 꽃다발 · 꽃바구니
             </p>
-            <p className="text-xs text-cream/65 leading-relaxed">
+            <address className="not-italic text-xs text-cream/65 leading-relaxed">
               주소: {STORE_INFO.address} ({STORE_INFO.addressOld}) · 전화:{' '}
               {STORE_INFO.phone}
-            </p>
+            </address>
             <p className="text-xs text-sage-light/85 pt-1">
               영업시간 이외에 사전 예약을 통한 24시 무인픽업이 가능합니다.
             </p>

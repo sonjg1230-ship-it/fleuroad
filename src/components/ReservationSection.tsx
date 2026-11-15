@@ -18,6 +18,12 @@ import {
   type CategoryKey,
   type MenuItem,
 } from '../data/fleuroadData';
+import {
+  formatKoreaDisplayDate,
+  getKoreaDateIso,
+  getKoreaNowMinutes,
+  getKoreaWeekdayFromIso,
+} from '../utils/businessHours';
 
 export interface ReservationRecord {
   id: string;
@@ -53,23 +59,6 @@ const CATEGORIES: CategoryKey[] = [
 
 const STORAGE_KEY = 'fleuroad_reservations_v1';
 
-function getTodayIso(): string {
-  const now = new Date();
-  const y = now.getFullYear();
-  const m = String(now.getMonth() + 1).padStart(2, '0');
-  const d = String(now.getDate()).padStart(2, '0');
-  return `${y}-${m}-${d}`;
-}
-
-function getTomorrowIso(): string {
-  const next = new Date();
-  next.setDate(next.getDate() + 1);
-  const y = next.getFullYear();
-  const m = String(next.getMonth() + 1).padStart(2, '0');
-  const d = String(next.getDate()).padStart(2, '0');
-  return `${y}-${m}-${d}`;
-}
-
 function formatPhoneNumber(raw: string): string {
   const digits = raw.replace(/\D/g, '').slice(0, 11);
   if (digits.length <= 3) return digits;
@@ -87,6 +76,11 @@ function buildTimeSlots(openMin: number, closeMin: number): string[] {
   return slots;
 }
 
+function slotToMinutes(slot: string): number {
+  const [h, m] = slot.split(':').map(Number);
+  return (h || 0) * 60 + (m || 0);
+}
+
 const UNMANNED_SLOTS = [
   '07:30',
   '08:30',
@@ -98,7 +92,7 @@ const UNMANNED_SLOTS = [
 ];
 
 function createReservationCode(dateStr: string): string {
-  const compact = dateStr ? dateStr.replace(/-/g, '').slice(2) : '261113';
+  const compact = (dateStr || getKoreaDateIso(0)).replace(/-/g, '').slice(2);
   const rand = Math.floor(1000 + Math.random() * 9000);
   return `FLR-${compact}-${rand}`;
 }
@@ -112,8 +106,14 @@ export function ReservationSection({
   onShowToast,
 }: ReservationSectionProps) {
   const [activeMode, setActiveMode] = useState<'create' | 'lookup'>('create');
+  const [koreaTodayIso, setKoreaTodayIso] = useState<string>(() =>
+    getKoreaDateIso(0)
+  );
+  const [koreaNowMin, setKoreaNowMin] = useState<number>(() =>
+    getKoreaNowMinutes()
+  );
 
-  const [pickupDate, setPickupDate] = useState<string>(getTomorrowIso);
+  const [pickupDate, setPickupDate] = useState<string>(koreaTodayIso);
   const [pickupTime, setPickupTime] = useState<string>('14:00');
   const [unmannedPickup, setUnmannedPickup] = useState<boolean>(false);
   const [colorToneId, setColorToneId] = useState<string>(COLOR_PALETTES[0].id);
@@ -144,6 +144,15 @@ export function ReservationSection({
   const [confirmCancelId, setConfirmCancelId] = useState<string | null>(null);
 
   useEffect(() => {
+    const syncClock = () => {
+      setKoreaTodayIso(getKoreaDateIso(0));
+      setKoreaNowMin(getKoreaNowMinutes());
+    };
+    const timer = window.setInterval(syncClock, 30000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(reservations));
     } catch {
@@ -171,14 +180,11 @@ export function ReservationSection({
   );
 
   const selectedDaySchedule = useMemo(() => {
-    if (!pickupDate) return BUSINESS_HOURS[4];
-    const [y, m, d] = pickupDate.split('-').map(Number);
-    const dt = new Date(y, (m || 1) - 1, d || 1);
-    const dayIndex = dt.getDay();
+    const dayIndex = getKoreaWeekdayFromIso(pickupDate || koreaTodayIso);
     return (
       BUSINESS_HOURS.find((s) => s.day === dayIndex) || BUSINESS_HOURS[0]
     );
-  }, [pickupDate]);
+  }, [pickupDate, koreaTodayIso]);
 
   const availableTimeSlots = useMemo(() => {
     if (unmannedPickup) {
@@ -190,18 +196,136 @@ export function ReservationSection({
     );
   }, [unmannedPickup, selectedDaySchedule]);
 
-  // Keep pickupTime aligned when toggling unmanned pickup or switching to a shorter day (e.g. Sunday)
+  const isTodaySelected = pickupDate === koreaTodayIso;
+
+  const bookedSlotsOnDate = useMemo(() => {
+    return new Set(
+      reservations
+        .filter((r) => r.status === 'confirmed' && r.pickupDate === pickupDate)
+        .map((r) => r.pickupTime)
+    );
+  }, [reservations, pickupDate]);
+
+  const slotStatuses = useMemo(() => {
+    return availableTimeSlots.map((slot) => {
+      const slotMin = slotToMinutes(slot);
+      const isPastToday = isTodaySelected && slotMin < koreaNowMin + 30;
+      const isAlreadyBooked = bookedSlotsOnDate.has(slot);
+      return {
+        slot,
+        disabled: isPastToday || isAlreadyBooked,
+        isPastToday,
+        isAlreadyBooked,
+      };
+    });
+  }, [availableTimeSlots, isTodaySelected, koreaNowMin, bookedSlotsOnDate]);
+
+  const remainingSlots = useMemo(
+    () => slotStatuses.filter((s) => !s.disabled).map((s) => s.slot),
+    [slotStatuses]
+  );
+
+  const remainingUnmannedToday = useMemo(
+    () =>
+      UNMANNED_SLOTS.filter(
+        (slot) =>
+          slotToMinutes(slot) >= koreaNowMin + 30 &&
+          !bookedSlotsOnDate.has(slot)
+      ),
+    [koreaNowMin, bookedSlotsOnDate]
+  );
+
+  const availabilityBanner = useMemo(() => {
+    const isCustomConsultation =
+      selectedItem.id === 'propose-trunk' ||
+      selectedItem.id === 'wedding-bouquet';
+    const remainingCount = remainingSlots.length;
+    const earliestSlot = remainingSlots[0] || null;
+    const tomorrowIso = getKoreaDateIso(1);
+
+    if (isTodaySelected) {
+      if (remainingCount > 0) {
+        if (isCustomConsultation) {
+          return {
+            tone: 'warm' as const,
+            badgeText: '당일 진행 · 상담 필수',
+            headline: `오늘 남은 ${unmannedPickup ? '무인픽업' : '매장 픽업'} 슬롯 ${remainingCount}개`,
+            subtext: `가장 빠른 시간 ${earliestSlot} · 프로포즈/웨딩 당일 제작은 유선·톡 상담 후 확정됩니다.`,
+            canSwitchUnmanned: false,
+            canSwitchTomorrow: false,
+            tomorrowIso,
+          };
+        }
+        return {
+          tone: 'open' as const,
+          badgeText: unmannedPickup
+            ? '오늘 24시 무인픽업 제작 가능'
+            : '오늘 당일 제작 가능',
+          headline: `남은 예약 슬롯 ${remainingCount}개`,
+          subtext: `가장 빠른 픽업 ${earliestSlot} · 지금 주문하시면 오늘 싱싱한 생화로 제작해 드립니다.`,
+          canSwitchUnmanned: false,
+          canSwitchTomorrow: false,
+          tomorrowIso,
+        };
+      }
+
+      if (!unmannedPickup && remainingUnmannedToday.length > 0) {
+        return {
+          tone: 'warm' as const,
+          badgeText: '오늘 매장 픽업 마감',
+          headline: `오늘 야간 무인픽업 ${remainingUnmannedToday.length}개 슬롯 가능`,
+          subtext: `가장 빠른 무인픽업 ${remainingUnmannedToday[0]} · 무인픽업 또는 내일(${tomorrowIso})로 예약하실 수 있습니다.`,
+          canSwitchUnmanned: true,
+          canSwitchTomorrow: true,
+          tomorrowIso,
+        };
+      }
+
+      return {
+        tone: 'closed' as const,
+        badgeText: '오늘 당일 픽업 마감',
+        headline: '내일 제작 · 예약 접수 중',
+        subtext: `내일(${tomorrowIso}) 날짜를 선택하시면 오전부터 편한 시간대에 픽업 가능합니다.`,
+        canSwitchUnmanned: false,
+        canSwitchTomorrow: true,
+        tomorrowIso,
+      };
+    }
+
+    return {
+      tone: 'open' as const,
+      badgeText: isCustomConsultation
+        ? '사전 1:1 맞춤 상담 · 제작 가능'
+        : '예약 · 맞춤 제작 가능',
+      headline: `남은 픽업 슬롯 ${remainingCount}개`,
+      subtext:
+        remainingCount > 0
+          ? `가장 빠른 픽업 ${earliestSlot} · 원하시는 색감과 계절 생화 지정이 가능합니다.`
+          : '선택한 날짜의 슬롯이 모두 마감되었습니다. 다른 날짜를 선택해 주세요.',
+      canSwitchUnmanned: false,
+      canSwitchTomorrow: false,
+      tomorrowIso,
+    };
+  }, [
+    isTodaySelected,
+    selectedItem.id,
+    remainingSlots,
+    unmannedPickup,
+    remainingUnmannedToday,
+  ]);
+
+  // Keep pickupTime aligned to a selectable slot whenever slots, mode, or date changes
   useEffect(() => {
-    if (
+    if (remainingSlots.length > 0 && !remainingSlots.includes(pickupTime)) {
+      setPickupTime(remainingSlots[0]);
+    } else if (
+      remainingSlots.length === 0 &&
       availableTimeSlots.length > 0 &&
       !availableTimeSlots.includes(pickupTime)
     ) {
-      const mid =
-        availableTimeSlots[Math.floor(availableTimeSlots.length / 2)] ||
-        availableTimeSlots[0];
-      setPickupTime(mid);
+      setPickupTime(availableTimeSlots[0]);
     }
-  }, [availableTimeSlots, pickupTime]);
+  }, [remainingSlots, availableTimeSlots, pickupTime]);
 
   const generatedInquiryText = useMemo(() => {
     const unmannedText = unmannedPickup ? ' (영업시간 외 무인픽업 희망)' : '';
@@ -247,18 +371,21 @@ ${customerLine}• 요청사항: ${noteText}
     }
     if (!pickupDate) {
       errors.date = '픽업 날짜를 선택해 주세요.';
+    } else if (remainingSlots.length === 0 || !remainingSlots.includes(pickupTime)) {
+      errors.date =
+        '선택하신 날짜의 픽업 시간이 마감되었습니다. 무인픽업 또는 다른 날짜를 선택해 주세요.';
     }
 
     if (Object.keys(errors).length > 0) {
       setFormErrors(errors);
-      onShowToast('입력 항목을 확인해 주세요.');
+      onShowToast('예약 가능한 날짜와 시간을 확인해 주세요.');
       return;
     }
 
     setFormErrors({});
     const newRecord: ReservationRecord = {
       id: createReservationCode(pickupDate),
-      createdAt: new Date().toLocaleDateString('ko-KR'),
+      createdAt: formatKoreaDisplayDate(),
       category: selectedCategory,
       itemName: selectedItem.name,
       priceLabel: selectedItem.priceLabel,
@@ -495,7 +622,7 @@ ${customerLine}• 요청사항: ${noteText}
                     <input
                       id="pickup-date"
                       type="date"
-                      min={getTodayIso()}
+                      min={koreaTodayIso}
                       value={pickupDate}
                       onChange={(e) => {
                         setPickupDate(e.target.value);
@@ -541,37 +668,120 @@ ${customerLine}• 요청사항: ${noteText}
                   </label>
                 </div>
 
+                {/* Live Same-Day Production & Remaining Slot Status Bar */}
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className={`p-3.5 sm:p-4 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 ${
+                    availabilityBanner.tone === 'open'
+                      ? 'bg-sage-light/70 border-sage/35 text-wood'
+                      : availabilityBanner.tone === 'warm'
+                        ? 'bg-sand border-wood/30 text-wood'
+                        : 'bg-white border-taupe text-charcoal'
+                  }`}
+                >
+                  <div className="space-y-0.5 min-w-0">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs sm:text-sm font-semibold text-wood">
+                      <CheckCircle2
+                        className={`w-4 h-4 shrink-0 ${
+                          availabilityBanner.tone === 'open'
+                            ? 'text-sage'
+                            : 'text-wood'
+                        }`}
+                      />
+                      <span>{availabilityBanner.badgeText}</span>
+                      <span aria-hidden="true" className="text-taupe">
+                        ·
+                      </span>
+                      <span className="tabular-nums">
+                        {availabilityBanner.headline}
+                      </span>
+                    </div>
+                    <p className="text-[11px] sm:text-xs text-charcoal/75 leading-snug tabular-nums pl-6">
+                      {availabilityBanner.subtext}
+                    </p>
+                  </div>
+
+                  {(availabilityBanner.canSwitchUnmanned ||
+                    availabilityBanner.canSwitchTomorrow) && (
+                    <div className="flex flex-wrap items-center gap-1.5 pl-6 sm:pl-0 shrink-0">
+                      {availabilityBanner.canSwitchUnmanned && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setUnmannedPickup(true);
+                            setLatestConfirmed(null);
+                          }}
+                          className="min-h-[34px] px-3 py-1.5 rounded-lg bg-wood hover:bg-wood-dark text-white text-[11px] font-medium whitespace-nowrap transition-colors"
+                        >
+                          야간 무인픽업 선택
+                        </button>
+                      )}
+                      {availabilityBanner.canSwitchTomorrow && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setPickupDate(availabilityBanner.tomorrowIso);
+                            setLatestConfirmed(null);
+                          }}
+                          className="min-h-[34px] px-3 py-1.5 rounded-lg bg-white hover:bg-cream border border-taupe text-wood text-[11px] font-medium whitespace-nowrap transition-colors"
+                        >
+                          내일 예약하기
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </div>
+
                 {/* Selectable Time Slot Grid */}
                 <div>
-                  <div className="flex items-center gap-2 text-xs text-charcoal/70 mb-2.5">
-                    <Clock className="w-3.5 h-3.5 text-sage" />
-                    <span>
-                      {unmannedPickup
-                        ? '무인픽업 희망 시간대 선택'
-                        : `${selectedDaySchedule.name} 매장 픽업 가능 시간`}
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-charcoal/70 mb-2.5">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Clock className="w-3.5 h-3.5 text-sage" />
+                      <span>
+                        {unmannedPickup
+                          ? '무인픽업 희망 시간대 선택'
+                          : `${selectedDaySchedule.name} 매장 픽업 가능 시간`}
+                      </span>
+                    </span>
+                    <span className="tabular-nums font-medium text-wood">
+                      예약 가능 {remainingSlots.length} /{' '}
+                      {availableTimeSlots.length}
                     </span>
                   </div>
                   <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
-                    {availableTimeSlots.map((slot) => {
-                      const active = slot === pickupTime;
-                      return (
-                        <button
-                          key={slot}
-                          type="button"
-                          onClick={() => {
-                            setPickupTime(slot);
-                            setLatestConfirmed(null);
-                          }}
-                          className={`min-h-[42px] py-2 px-2 rounded-lg border text-xs sm:text-sm font-medium tabular-nums transition-colors ${
-                            active
-                              ? 'border-wood bg-wood text-white'
-                              : 'border-taupe bg-white text-charcoal hover:border-wood/60'
-                          }`}
-                        >
-                          {slot}
-                        </button>
-                      );
-                    })}
+                    {slotStatuses.map(
+                      ({ slot, disabled, isPastToday, isAlreadyBooked }) => {
+                        const active = !disabled && slot === pickupTime;
+                        return (
+                          <button
+                            key={slot}
+                            type="button"
+                            disabled={disabled}
+                            title={
+                              isPastToday
+                                ? '이미 지난 시간입니다'
+                                : isAlreadyBooked
+                                  ? '이미 선택·접수된 시간입니다'
+                                  : `${slot} 픽업 선택`
+                            }
+                            onClick={() => {
+                              setPickupTime(slot);
+                              setLatestConfirmed(null);
+                            }}
+                            className={`min-h-[42px] py-2 px-2 rounded-lg border text-xs sm:text-sm font-medium tabular-nums transition-colors ${
+                              disabled
+                                ? 'border-taupe/60 bg-sand/45 text-charcoal/35 line-through cursor-not-allowed'
+                                : active
+                                  ? 'border-wood bg-wood text-white'
+                                  : 'border-taupe bg-white text-charcoal hover:border-wood/60'
+                            }`}
+                          >
+                            {slot}
+                          </button>
+                        );
+                      }
+                    )}
                   </div>
                 </div>
               </div>
@@ -755,6 +965,15 @@ ${customerLine}• 요청사항: ${noteText}
                       {pickupDate || '날짜 미정'} · {pickupTime} ·{' '}
                       {selectedPalette.label}
                     </p>
+                    <div className="pt-2.5 border-t border-taupe/60 flex items-center justify-between gap-2 text-xs">
+                      <span className="inline-flex items-center gap-1.5 font-semibold text-sage">
+                        <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                        <span>{availabilityBanner.badgeText}</span>
+                      </span>
+                      <span className="text-wood font-semibold tabular-nums">
+                        {availabilityBanner.headline}
+                      </span>
+                    </div>
                   </div>
                 )}
 
