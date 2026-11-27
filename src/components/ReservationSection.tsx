@@ -1031,49 +1031,7 @@ ${customerLine}• 요청사항: ${noteText}
                   <span>문의서만 복사해서 바로 상담하기</span>
                 </button>
 
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
-                  <a
-                    href={STORE_INFO.kakaoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() =>
-                      onCopyText(
-                        generatedInquiryText,
-                        '문의서가 복사되었습니다. 카카오톡에 붙여넣기 해주세요.'
-                      )
-                    }
-                    className="min-h-[44px] py-2.5 px-2 rounded-xl bg-[#FEE500] hover:bg-[#FADA0A] text-[#191919] font-medium text-xs flex items-center justify-center gap-1 transition-colors whitespace-nowrap"
-                  >
-                    <span>카카오톡</span>
-                  </a>
-                  <a
-                    href={STORE_INFO.naverTalkUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() =>
-                      onCopyText(
-                        generatedInquiryText,
-                        '문의서가 복사되었습니다. 네이버 톡톡에 붙여넣기 해주세요.'
-                      )
-                    }
-                    className="min-h-[44px] py-2.5 px-2 rounded-xl bg-[#03C75A] hover:bg-[#02b350] text-white font-medium text-xs flex items-center justify-center gap-1 transition-colors whitespace-nowrap"
-                  >
-                    <span>네이버 톡톡</span>
-                  </a>
-                  <a
-                    href={STORE_INFO.instagramUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() =>
-                      onCopyText(
-                        generatedInquiryText,
-                        '문의서가 복사되었습니다. 인스타그램 DM으로 보내주세요.'
-                      )
-                    }
-                    className="min-h-[44px] py-2.5 px-2 rounded-xl bg-white hover:bg-cream border border-taupe text-wood font-medium text-xs flex items-center justify-center gap-1 transition-colors whitespace-nowrap"
-                  >
-                    <span>인스타 DM</span>
-                  </a>
+                <div className="pt-1">
                   <a
                     href={`sms:${STORE_INFO.phone}`}
                     onClick={() =>
@@ -1082,10 +1040,10 @@ ${customerLine}• 요청사항: ${noteText}
                         '문의서가 복사되었습니다. 문자 창에 붙여넣기 해주세요.'
                       )
                     }
-                    className="min-h-[44px] py-2.5 px-2 rounded-xl bg-white hover:bg-cream border border-taupe text-wood font-medium text-xs flex items-center justify-center gap-1 transition-colors whitespace-nowrap"
+                    className="w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-white hover:bg-cream border border-taupe text-wood font-medium text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap"
                   >
-                    <MessageSquare className="w-3.5 h-3.5" />
-                    <span>문자</span>
+                    <MessageSquare className="w-4 h-4" />
+                    <span>문자 상담 바로가기</span>
                   </a>
                 </div>
               </div>

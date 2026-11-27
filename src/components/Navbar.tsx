@@ -77,28 +77,32 @@ export function Navbar({ liveStatus }: NavbarProps) {
                 setHoursOpen((prev) => !prev);
                 setMobileOpen(false);
               }}
-              className={`inline-flex items-center gap-1.5 lg:gap-2 px-2.5 sm:px-3 lg:px-3.5 min-h-[38px] sm:min-h-[40px] rounded-full border text-[11px] lg:text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wood ${
+              className={`inline-flex items-center gap-1.5 lg:gap-2 px-3 sm:px-3.5 lg:px-4 min-h-[38px] sm:min-h-[42px] rounded-full border text-xs lg:text-[13px] font-bold tracking-tight transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${
                 liveStatus.isOpen
-                  ? 'bg-sage-light border-sage/50 text-wood hover:bg-sage-light/80'
-                  : 'bg-sand border-wood/30 text-wood hover:bg-taupe/60'
+                  ? 'bg-[#2F6B4E] hover:bg-[#25573F] border-[#25573F] text-white shadow-md ring-2 ring-[#2F6B4E]/20 focus-visible:ring-[#2F6B4E]'
+                  : 'bg-wood-dark hover:bg-charcoal border-wood-dark text-cream shadow-sm ring-2 ring-wood/15 focus-visible:ring-wood'
               }`}
             >
-              <Clock className="w-3.5 h-3.5 text-sage shrink-0" />
+              <Clock
+                className={`w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 ${
+                  liveStatus.isOpen ? 'text-emerald-200' : 'text-taupe'
+                }`}
+              />
               <span className="xl:hidden">
                 {liveStatus.isOpen ? '영업중' : '영업종료'}
               </span>
               <span className="hidden xl:inline">{liveStatus.compactLabel}</span>
               <span
                 aria-hidden="true"
-                className="hidden xl:inline text-wood/40"
+                className="hidden xl:inline text-white/40 font-normal"
               >
                 |
               </span>
-              <span className="hidden xl:inline tabular-nums text-wood/85">
+              <span className="hidden xl:inline tabular-nums text-white/95 font-semibold">
                 {liveStatus.formattedTime}
               </span>
               <ChevronDown
-                className={`w-3.5 h-3.5 text-wood/70 transition-transform ${
+                className={`w-3.5 h-3.5 text-white/80 transition-transform ${
                   hoursOpen ? 'rotate-180' : ''
                 }`}
               />

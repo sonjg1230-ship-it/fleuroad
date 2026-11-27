@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
-  BookOpen,
   CalendarCheck,
   Car,
   CheckCircle2,
@@ -259,22 +258,6 @@ export default function App() {
               >
                 <CalendarCheck className="w-4 h-4 shrink-0" />
                 <span>온라인 꽃 예약하기</span>
-              </a>
-              <a
-                href="#location"
-                className="w-full sm:w-auto min-h-[48px] px-4 sm:px-6 py-3 sm:py-4 rounded-full bg-charcoal/75 hover:bg-charcoal/90 backdrop-blur-md border border-white/30 text-white text-xs sm:text-base transition-colors shadow-md inline-flex flex-wrap sm:flex-nowrap items-center justify-center gap-x-2 gap-y-0.5 sm:whitespace-nowrap"
-              >
-                <Clock className="w-4 h-4 text-taupe shrink-0" />
-                <span className="font-semibold">
-                  {liveBusinessStatus.statusTitle}
-                </span>
-                <span aria-hidden="true" className="text-white/40">
-                  |
-                </span>
-                <span className="text-xs sm:text-sm text-white/90 tabular-nums">
-                  {liveBusinessStatus.todaySchedule.hoursText} ·{' '}
-                  {liveBusinessStatus.formattedTime}
-                </span>
               </a>
               <a
                 href="#services"
@@ -872,35 +855,17 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-taupe grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
+              <div className="pt-4 border-t border-taupe">
                 <a
                   href={STORE_INFO.naverMapUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-h-[46px] py-3 px-4 rounded-xl bg-[#03C75A] hover:bg-[#02b350] text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
+                  className="w-full min-h-[46px] py-3 px-4 rounded-xl bg-[#03C75A] hover:bg-[#02b350] text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
                 >
                   <span className="font-extrabold text-base leading-none">
                     N
                   </span>
                   <span>네이버 지도 길찾기</span>
-                </a>
-                <a
-                  href={STORE_INFO.naverBlogUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="min-h-[46px] py-3 px-4 rounded-xl bg-sand hover:bg-taupe text-wood font-semibold text-xs sm:text-sm border border-taupe flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
-                >
-                  <BookOpen className="w-4 h-4" />
-                  <span>플레로드 블로그</span>
-                </a>
-                <a
-                  href={STORE_INFO.instagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="min-h-[46px] py-3 px-4 rounded-xl bg-wood hover:bg-wood-dark text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
-                >
-                  <Instagram className="w-4 h-4" />
-                  <span>인스타그램</span>
                 </a>
               </div>
             </div>
