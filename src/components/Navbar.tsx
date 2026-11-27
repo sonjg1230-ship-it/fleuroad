@@ -40,11 +40,11 @@ export function Navbar({ liveStatus }: NavbarProps) {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-cream/95 backdrop-blur-md border-b border-taupe/75">
-      <div className="max-w-[1200px] mx-auto px-3.5 sm:px-6 lg:px-8 h-14 md:h-[72px] flex items-center justify-between gap-2 sm:gap-4 lg:gap-8">
+      <div className="max-w-[1200px] mx-auto px-3.5 sm:px-6 lg:px-8 h-14 md:h-[72px] flex items-center justify-between gap-2 sm:gap-3 lg:gap-8">
         {/* Brand Wordmark */}
         <a
           href="#"
-          className="font-display text-xl sm:text-[26px] font-semibold tracking-[0.16em] sm:tracking-[0.22em] text-wood hover:text-wood-dark transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wood rounded py-1"
+          className="font-display text-xl md:text-[22px] lg:text-[26px] font-semibold tracking-[0.15em] lg:tracking-[0.22em] text-wood hover:text-wood-dark transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wood rounded py-1"
         >
           FLEUROAD
         </a>
@@ -52,7 +52,7 @@ export function Navbar({ liveStatus }: NavbarProps) {
         {/* Navigation Links */}
         <nav
           aria-label="주 메뉴"
-          className="hidden md:flex items-center gap-5 lg:gap-7 text-sm font-medium text-charcoal/80"
+          className="hidden md:flex items-center gap-3.5 lg:gap-7 text-xs lg:text-sm font-medium text-charcoal/80"
         >
           {NAV_LINKS.map((link) => (
             <a
@@ -66,7 +66,7 @@ export function Navbar({ liveStatus }: NavbarProps) {
         </nav>
 
         {/* Right Actions: Live Business Hours + Flower Reservation CTA */}
-        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 lg:gap-2.5 shrink-0">
           {/* Live Business Hours Widget right next to 꽃 예약하기 (visible on mobile & desktop) */}
           <div ref={hoursRef} className="relative">
             <button
@@ -77,24 +77,24 @@ export function Navbar({ liveStatus }: NavbarProps) {
                 setHoursOpen((prev) => !prev);
                 setMobileOpen(false);
               }}
-              className={`inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 min-h-[38px] sm:min-h-[40px] rounded-full border text-[11px] sm:text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wood ${
+              className={`inline-flex items-center gap-1.5 lg:gap-2 px-2.5 sm:px-3 lg:px-3.5 min-h-[38px] sm:min-h-[40px] rounded-full border text-[11px] lg:text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wood ${
                 liveStatus.isOpen
                   ? 'bg-sage-light border-sage/50 text-wood hover:bg-sage-light/80'
                   : 'bg-sand border-wood/30 text-wood hover:bg-taupe/60'
               }`}
             >
               <Clock className="w-3.5 h-3.5 text-sage shrink-0" />
-              <span className="sm:hidden">
+              <span className="xl:hidden">
                 {liveStatus.isOpen ? '영업중' : '영업종료'}
               </span>
-              <span className="hidden sm:inline">{liveStatus.compactLabel}</span>
+              <span className="hidden xl:inline">{liveStatus.compactLabel}</span>
               <span
                 aria-hidden="true"
-                className="hidden lg:inline text-wood/40"
+                className="hidden xl:inline text-wood/40"
               >
                 |
               </span>
-              <span className="hidden lg:inline tabular-nums text-wood/85">
+              <span className="hidden xl:inline tabular-nums text-wood/85">
                 {liveStatus.formattedTime}
               </span>
               <ChevronDown
@@ -183,7 +183,7 @@ export function Navbar({ liveStatus }: NavbarProps) {
 
           <a
             href="#reservation"
-            className="hidden md:inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-wood hover:bg-wood-dark text-white text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wood focus-visible:ring-offset-2"
+            className="hidden md:inline-flex items-center justify-center px-3.5 lg:px-5 py-2 lg:py-2.5 rounded-full bg-wood hover:bg-wood-dark text-white text-xs lg:text-sm font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wood focus-visible:ring-offset-2"
           >
             꽃 예약하기
           </a>

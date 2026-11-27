@@ -914,7 +914,7 @@ ${customerLine}• 요청사항: ${noteText}
             </div>
 
             {/* Right Column: Live Summary, Booking Submit & Inquiry Messenger */}
-            <div className="lg:col-span-5 flex flex-col justify-between bg-sand rounded-2xl p-4 sm:p-6 border border-taupe">
+            <div className="lg:col-span-5 lg:sticky lg:top-24 lg:self-start flex flex-col justify-between bg-sand rounded-2xl p-4 sm:p-6 border border-taupe">
               <div className="space-y-5">
                 {latestConfirmed ? (
                   <div className="p-5 rounded-2xl bg-sage-light border border-sage/35 space-y-3">

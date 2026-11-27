@@ -32,6 +32,7 @@ import {
 } from './data/fleuroadData';
 import { Navbar } from './components/Navbar';
 import { FloralImage } from './components/FloralImage';
+import { FloatingChannels } from './components/FloatingChannels';
 import { GalleryLightbox } from './components/GalleryLightbox';
 import { ReservationSection } from './components/ReservationSection';
 import { ReviewCard } from './components/ReviewCard';
@@ -214,7 +215,7 @@ export default function App() {
 
       <main>
         {/* 1. Hero Section */}
-        <section className="relative min-h-[78svh] sm:min-h-[86vh] pt-20 pb-14 sm:pt-24 sm:pb-20 flex items-center justify-center overflow-hidden">
+        <section className="relative min-h-[78svh] sm:min-h-[86vh] lg:min-h-[88vh] pt-20 pb-14 sm:pt-24 sm:pb-20 flex items-center justify-center overflow-hidden">
           <div className="absolute inset-0 z-0">
             <FloralImage
               src={HERO_IMAGE}
@@ -251,7 +252,7 @@ export default function App() {
               <strong>세종 트렁크 프로포즈</strong>까지 정성을 다해 디자인합니다.
             </p>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-3.5 max-w-sm sm:max-w-none mx-auto">
+            <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-3.5 max-w-sm sm:max-w-none mx-auto">
               <a
                 href="#reservation"
                 className="w-full sm:w-auto min-h-[48px] px-7 sm:px-8 py-3.5 sm:py-4 rounded-full bg-wood hover:bg-wood-dark text-white font-medium text-sm sm:text-base transition-colors shadow-lg inline-flex items-center justify-center gap-2 whitespace-nowrap"
@@ -1006,28 +1007,22 @@ export default function App() {
       <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-cream/95 backdrop-blur-md border-t border-taupe px-3 py-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] flex items-center gap-2 shadow-lg">
         <a
           href={`tel:${STORE_INFO.phone}`}
-          className="flex-1 min-h-[42px] rounded-lg bg-sand border border-taupe text-wood text-xs font-semibold flex items-center justify-center gap-1 whitespace-nowrap"
+          className="flex-1 min-h-[42px] rounded-lg bg-sand border border-taupe text-wood text-xs font-semibold flex items-center justify-center gap-1.5 whitespace-nowrap"
         >
           <Phone className="w-3.5 h-3.5" />
-          <span>전화</span>
-        </a>
-        <a
-          href={STORE_INFO.instagramUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex-1 min-h-[42px] rounded-lg bg-sand border border-taupe text-wood text-xs font-semibold flex items-center justify-center gap-1 whitespace-nowrap"
-        >
-          <Instagram className="w-3.5 h-3.5" />
-          <span>인스타</span>
+          <span>전화 문의</span>
         </a>
         <a
           href="#reservation"
-          className="flex-[1.4] min-h-[42px] rounded-lg bg-wood text-white text-xs font-semibold flex items-center justify-center gap-1.5 whitespace-nowrap"
+          className="flex-[1.5] min-h-[42px] rounded-lg bg-wood text-white text-xs font-semibold flex items-center justify-center gap-1.5 whitespace-nowrap"
         >
           <CalendarCheck className="w-3.5 h-3.5" />
-          <span>간편 예약</span>
+          <span>간편 예약하기</span>
         </a>
       </div>
+
+      {/* Floating Quick Channels (KakaoTalk, Naver TalkTalk, Instagram, Naver Blog) */}
+      <FloatingChannels />
 
       {/* Lightbox Modal */}
       <GalleryLightbox
